@@ -91,7 +91,7 @@ export const products: Product[] = [
     colors: ["молочный", "беж", "серо-голубой", "пудра"],
     priceFrom: 4500,
     image:
-      "https://images.unsplash.com/photo-1616628182508-836e68e3e0e5?w=800&q=80",
+      "https://images.unsplash.com/photo-1505693416388-7195d3e401f1?w=800&q=80",
     inStore: true,
     wbUrl:
       "https://www.wildberries.ru/brands/311011792-kostromskoy-len",
@@ -112,7 +112,7 @@ export const products: Product[] = [
     colors: ["бежевый", "зелёный"],
     priceFrom: 3000,
     image:
-      "https://images.unsplash.com/photo-1615874959473-d37f41ebc44f?w=800&q=80",
+      "https://images.unsplash.com/photo-1545558014-869207227e49?w=800&q=80",
     inStore: true,
     wbUrl:
       "https://www.wildberries.ru/brands/311011792-kostromskoy-len",
@@ -148,7 +148,7 @@ export const products: Product[] = [
     priceFrom: 600,
     priceNote: "50×90 — от 600 ₽, 70×140 — от 1200 ₽",
     image:
-      "https://images.unsplash.com/photo-1616628188465-4c44f8a840e0?w=800&q=80",
+      "https://images.unsplash.com/photo-1584483826970-dddad73b79c4?w=800&q=80",
     inStore: true,
     wbUrl:
       "https://www.wildberries.ru/brands/311011792-kostromskoy-len",

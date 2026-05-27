@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Breadcrumb } from "@/components/Breadcrumb";
+import { PageHeader } from "@/components/PageHeader";
 import { ProductCard } from "@/components/ProductCard";
 import { ProductPageActions } from "@/components/ProductPageActions";
 import { categories } from "@/data/categories";
@@ -61,13 +61,13 @@ export default async function ProductPage({ params }: Props) {
 
   return (
     <>
-      <div className="border-b border-linen-200/60">
-        <Container className="py-4">
-          <Breadcrumb items={breadcrumbItems} />
-        </Container>
-      </div>
+      <PageHeader
+        title={product.name}
+        subtitle={product.shortDescription}
+        breadcrumbs={breadcrumbItems}
+      />
 
-      <Container className="py-10">
+      <Container className="py-10 md:py-14">
         <div className="grid gap-10 lg:grid-cols-2 lg:gap-14">
           <div>
             <div className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-linen-100 shadow-image">
@@ -93,10 +93,7 @@ export default async function ProductPage({ params }: Props) {
                 {category.name}
               </Link>
             )}
-            <h1 className="mt-2 font-serif text-3xl md:text-4xl text-linen-900 text-balance">
-              {product.name}
-            </h1>
-            <p className="price-tag mt-4">
+            <p className="price-tag mt-2">
               от {product.priceFrom.toLocaleString("ru-RU")} ₽
             </p>
             {product.priceNote && (

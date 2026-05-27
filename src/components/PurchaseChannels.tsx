@@ -32,7 +32,7 @@ const channels = [
 
 export function PurchaseChannels() {
   return (
-    <section className="py-14 md:py-16 scroll-mt-20">
+    <section className="section-padding bg-linen-50/40 border-y border-linen-200/50 scroll-mt-20">
       <Container>
         <SectionHeading
           eyebrow="Покупка"
