@@ -1,0 +1,9 @@
+node_modules
+.next
+out
+.env*.local
+*.tsbuildinfo
+next-env.d.ts
+
+# Клон внешнего репозитория (перекачать командой из docs/DESIGN_RESOURCES.md)
+vendor/awesome-claude-design/
