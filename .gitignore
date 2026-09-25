@@ -2,6 +2,17 @@ node_modules
 .next
 out
 .env*.local
+.env
+
+# Экспорт VK Market (содержит актуальные цены)
+scripts/data/vk-market-export.json
+scripts/data/vk-updates.json
+scripts/data/vk-related-recommendations.json
+scripts/data/vk-related-progress.json
+scripts/data/vk-browser-profile/
+scripts/data/.vk-pkce.json
+scripts/data/wb-orders-watch-state.json
+scripts/data/ozon-orders-watch-state.json
 *.tsbuildinfo
 next-env.d.ts
 
