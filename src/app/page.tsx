@@ -40,46 +40,50 @@ export default function HomePage() {
           Дом да Лён — гармония уюта. Настоящий костромской лён
         </h1>
 
-        <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden bg-[#EFE6D8] aspect-[1024/409]">
-          <img
-            src={assetPath('/store/hero-banner.webp')}
-            alt="Дом да Лён — гармония уюта"
-            className="w-full h-full object-cover"
-          />
+        <div className="rounded-2xl sm:rounded-3xl overflow-hidden bg-[#F6EFE5] border border-sand/60 md:border-0">
+          <div className="relative aspect-[1024/409]">
+            <img
+              src={assetPath('/store/hero-banner.webp')}
+              alt="Дом да Лён — гармония уюта"
+              className="w-full h-full object-cover"
+            />
 
-          <div className="hidden md:flex absolute left-[57%] right-[3%] top-[61%] items-center justify-center gap-2 lg:gap-3">
-            <Link
-              href="/catalog"
-              className="inline-flex items-center justify-center gap-1.5 px-4 py-2 lg:px-5 lg:py-2.5 rounded-xl bg-[#2F3A22] hover:bg-[#232C19] text-milk text-xs lg:text-sm font-medium shadow-sm transition-colors whitespace-nowrap"
-            >
-              <span>Выбрать в каталоге</span>
-              <ArrowRight className="w-3.5 h-3.5 lg:w-4 lg:h-4" />
-            </Link>
-            <Link
-              href="/store"
-              className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 lg:px-4 lg:py-2.5 rounded-xl bg-milk/92 hover:bg-milk text-ink border border-ink/15 backdrop-blur-sm text-xs lg:text-sm font-medium shadow-sm transition-colors whitespace-nowrap"
-            >
-              <Store className="w-3.5 h-3.5 lg:w-4 lg:h-4 text-[#2F3A22]" />
-              <span>Магазин в Костроме</span>
-            </Link>
+            <div className="hidden md:flex absolute left-[57%] right-[3%] top-[61%] items-center justify-center gap-2 lg:gap-3">
+              <Link
+                href="/catalog"
+                className="inline-flex items-center justify-center gap-1.5 px-4 py-2 lg:px-5 lg:py-2.5 rounded-xl bg-[#2F3A22] hover:bg-[#232C19] text-milk text-xs lg:text-sm font-medium shadow-sm transition-colors whitespace-nowrap"
+              >
+                <span>Выбрать в каталоге</span>
+                <ArrowRight className="w-3.5 h-3.5 lg:w-4 lg:h-4" />
+              </Link>
+              <Link
+                href="/store"
+                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 lg:px-4 lg:py-2.5 rounded-xl bg-milk/92 hover:bg-milk text-ink border border-ink/15 backdrop-blur-sm text-xs lg:text-sm font-medium shadow-sm transition-colors whitespace-nowrap"
+              >
+                <Store className="w-3.5 h-3.5 lg:w-4 lg:h-4 text-[#2F3A22]" />
+                <span>Магазин в Костроме</span>
+              </Link>
+            </div>
           </div>
-        </div>
 
-        <div className="flex md:hidden flex-col sm:flex-row gap-2.5 mt-3">
-          <Link
-            href="/catalog"
-            className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#2F3A22] hover:bg-[#232C19] text-milk text-sm font-medium transition-colors"
-          >
-            <span>Выбрать в каталоге</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-          <Link
-            href="/store"
-            className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-oat hover:bg-sand/70 text-ink text-sm font-medium transition-colors"
-          >
-            <Store className="w-4 h-4 text-[#2F3A22]" />
-            <span>Магазин в Костроме</span>
-          </Link>
+          <div className="md:hidden px-3 py-2.5 bg-[#F6EFE5] border-t border-[#E7DDD0]">
+            <div className="grid grid-cols-2 gap-2">
+              <Link
+                href="/catalog"
+                className="inline-flex items-center justify-center gap-1 px-2.5 py-2.5 rounded-xl bg-[#2F3A22] hover:bg-[#232C19] text-milk text-[12px] sm:text-sm font-medium leading-tight text-center transition-colors"
+              >
+                <span>Выбрать в каталоге</span>
+                <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+              </Link>
+              <Link
+                href="/store"
+                className="inline-flex items-center justify-center gap-1 px-2.5 py-2.5 rounded-xl bg-milk hover:bg-milk/80 text-ink border border-[#DFD5C7] text-[12px] sm:text-sm font-medium leading-tight text-center transition-colors"
+              >
+                <Store className="w-3.5 h-3.5 shrink-0 text-[#2F3A22]" />
+                <span>Магазин в Костроме</span>
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
 
