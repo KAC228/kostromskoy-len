@@ -28,24 +28,31 @@ export default function StorePage() {
             самовывозом без платы за доставку.
           </p>
 
-          <div className="rounded-card bg-milk border border-sand p-5 space-y-3 text-sm">
-            <div className="flex items-start gap-3">
-              <MapPin className="w-5 h-5 text-terracotta shrink-0 mt-0.5" />
-              <div>
-                <p className="font-medium text-ink">{SITE_CONFIG.address}</p>
-                <p className="text-xs text-muted">Исторический центр Костромы</p>
+          <div className="rounded-card bg-milk border border-sand p-5 flex items-center justify-between gap-4">
+            <div className="space-y-3 text-sm">
+              <div className="flex items-start gap-3">
+                <MapPin className="w-5 h-5 text-terracotta shrink-0 mt-0.5" />
+                <div>
+                  <p className="font-medium text-ink">{SITE_CONFIG.address}</p>
+                  <p className="text-xs text-muted">Исторический центр Костромы</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-3">
+                <Clock className="w-5 h-5 text-terracotta shrink-0 mt-0.5" />
+                <p className="text-ink">{SITE_CONFIG.hours}</p>
+              </div>
+              <div className="flex items-start gap-3">
+                <Phone className="w-5 h-5 text-terracotta shrink-0 mt-0.5" />
+                <a href={SITE_CONFIG.phoneHref} className="text-ink hover:underline">
+                  {SITE_CONFIG.phone}
+                </a>
               </div>
             </div>
-            <div className="flex items-start gap-3">
-              <Clock className="w-5 h-5 text-terracotta shrink-0 mt-0.5" />
-              <p className="text-ink">{SITE_CONFIG.hours}</p>
-            </div>
-            <div className="flex items-start gap-3">
-              <Phone className="w-5 h-5 text-terracotta shrink-0 mt-0.5" />
-              <a href={SITE_CONFIG.phoneHref} className="text-ink hover:underline">
-                {SITE_CONFIG.phone}
-              </a>
-            </div>
+            <img
+              src={assetPath('/cats/cat-tea.webp')}
+              alt="Кот за столом с чаем и мёдом"
+              className="w-24 sm:w-28 h-auto shrink-0"
+            />
           </div>
 
           <div className="flex flex-wrap gap-3">

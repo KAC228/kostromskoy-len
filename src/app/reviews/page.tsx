@@ -1,6 +1,7 @@
 import React from 'react';
 import { ExternalLink, Star } from 'lucide-react';
 import { SITE_CONFIG } from '@/lib/site-config';
+import { assetPath } from '@/lib/paths';
 
 const REVIEWS = [
   {
@@ -50,12 +51,19 @@ const REVIEWS = [
 export default function ReviewsPage() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-10">
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-        <div className="space-y-2">
-          <p className="text-xs uppercase tracking-[0.2em] text-muted">Впечатления покупателей</p>
-          <h1 className="font-serif text-4xl sm:text-5xl font-medium text-ink">
-            Отзывы о «Дом да Лён»
-          </h1>
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="flex items-center gap-4">
+          <img
+            src={assetPath('/cats/cat-pillow.webp')}
+            alt="Кот спит на льняной подушке"
+            className="w-24 sm:w-28 h-auto shrink-0"
+          />
+          <div className="space-y-2">
+            <p className="text-xs uppercase tracking-[0.2em] text-muted">Впечатления покупателей</p>
+            <h1 className="font-serif text-4xl sm:text-5xl font-medium text-ink">
+              Отзывы о «Дом да Лён»
+            </h1>
+          </div>
         </div>
         <div className="flex flex-wrap gap-2.5 text-xs">
           <a

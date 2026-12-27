@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import { assetPath } from '@/lib/paths';
 
 const FAQS = [
   {
@@ -31,15 +32,22 @@ export default function CarePage() {
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-12">
-      <div className="space-y-3">
-        <p className="text-xs uppercase tracking-[0.2em] text-muted">Памятка покупателю</p>
-        <h1 className="font-serif text-4xl sm:text-5xl font-medium text-ink">
-          Уход за льном и ответы на вопросы
-        </h1>
-        <p className="text-base text-muted">
-          При бережном уходе изделия из костромского льна служат 10–15 лет и с каждой стиркой
-          становятся мягче.
-        </p>
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+        <div className="space-y-3">
+          <p className="text-xs uppercase tracking-[0.2em] text-muted">Памятка покупателю</p>
+          <h1 className="font-serif text-4xl sm:text-5xl font-medium text-ink">
+            Уход за льном и ответы на вопросы
+          </h1>
+          <p className="text-base text-muted">
+            При бережном уходе изделия из костромского льна служат 10–15 лет и с каждой стиркой
+            становятся мягче.
+          </p>
+        </div>
+        <img
+          src={assetPath('/cats/cat-care.webp')}
+          alt="Кот рядом со свежевыстиранным льном"
+          className="w-32 sm:w-36 h-auto shrink-0"
+        />
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

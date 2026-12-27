@@ -306,9 +306,17 @@ export default function HomePage() {
               Приходите потрогать ткань вживую, сравнить оттенки, выбрать скатерть, полотенца,
               одежду или привезти домой костромской мёд и чай.
             </p>
-            <div className="p-4 rounded-btn bg-milk border border-sand space-y-1 text-sm">
-              <p className="font-medium text-ink">{SITE_CONFIG.address}</p>
-              <p className="text-muted">{SITE_CONFIG.hours}</p>
+            <div className="p-4 rounded-btn bg-milk border border-sand flex items-center justify-between gap-4">
+              <div className="space-y-1 text-sm">
+                <p className="font-medium text-ink">{SITE_CONFIG.address}</p>
+                <p className="text-muted">{SITE_CONFIG.hours}</p>
+              </div>
+              <img
+                src={assetPath('/cats/cat-tea.webp')}
+                alt="Кот за столом с чаем и мёдом"
+                loading="lazy"
+                className="w-20 h-auto shrink-0"
+              />
             </div>
             <div className="flex flex-wrap gap-3">
               <Link
@@ -406,6 +414,12 @@ export default function HomePage() {
       {/* 8. ФИНАЛЬНЫЙ CTA */}
       <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16">
         <div className="rounded-card bg-milk border border-sand p-6 sm:p-10 text-center space-y-4">
+          <img
+            src={assetPath('/cats/cat-blanket.webp')}
+            alt="Кот под льняным одеялом"
+            loading="lazy"
+            className="w-28 sm:w-32 h-auto mx-auto"
+          />
           <h2 className="font-serif text-3xl sm:text-4xl font-medium text-ink">
             Поможем выбрать размер
           </h2>

@@ -90,14 +90,21 @@ export default function CheckoutPage() {
     return (
       <div className="max-w-2xl mx-auto px-4 py-12 sm:py-16">
         <div className="rounded-card bg-milk border border-sand p-6 sm:p-8 space-y-5">
-          <div className="flex items-center gap-3 text-sage">
-            <CheckCircle2 className="w-8 h-8 shrink-0" />
-            <div>
-              <p className="text-xs uppercase tracking-wider text-muted">Заказ оформлен</p>
-              <h1 className="font-serif text-3xl font-medium text-ink">
-                Заказ {createdOrder.id}
-              </h1>
+          <div className="flex items-center justify-between gap-4">
+            <div className="flex items-center gap-3 text-sage">
+              <CheckCircle2 className="w-8 h-8 shrink-0" />
+              <div>
+                <p className="text-xs uppercase tracking-wider text-muted">Заказ оформлен</p>
+                <h1 className="font-serif text-3xl font-medium text-ink">
+                  Заказ {createdOrder.id}
+                </h1>
+              </div>
             </div>
+            <img
+              src={assetPath('/cats/cat-box.webp')}
+              alt="Кот в коробке с заказом"
+              className="w-24 h-auto shrink-0"
+            />
           </div>
 
           <p className="text-sm text-ink/90 leading-relaxed">

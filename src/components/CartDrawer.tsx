@@ -63,9 +63,9 @@ export function CartDrawer() {
           {cart.length === 0 ? (
             <div className="py-12 text-center space-y-4">
               <img
-                src={assetPath('/logo.png')}
-                alt="Рыжий кот Дом да Лён"
-                className="w-20 h-20 mx-auto object-contain opacity-90"
+                src={assetPath('/cats/cat-basket.webp')}
+                alt="Рыжий кот в корзинке"
+                className="w-28 h-auto mx-auto object-contain"
               />
               <h3 className="font-serif text-2xl text-ink">Корзина пока пуста</h3>
               <p className="text-sm text-muted max-w-xs mx-auto">

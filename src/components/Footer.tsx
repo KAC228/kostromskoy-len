@@ -2,27 +2,21 @@ import React from 'react';
 import Link from 'next/link';
 import { MessageCircle, Send } from 'lucide-react';
 import { SITE_CONFIG } from '@/lib/site-config';
-import { BrandLogo } from '@/components/BrandLogo';
-import { assetPath } from '@/lib/paths';
 
 export function Footer() {
   return (
-    <footer className="relative bg-oat/65 border-t border-sand mt-24">
-      {/* Идея 4: кот-хранитель выглядывает с верхнего края подвала справа */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative pointer-events-none">
-        <img
-          src={assetPath('/cat-peek.webp')}
-          alt=""
-          aria-hidden="true"
-          className="w-20 sm:w-24 h-auto absolute right-6 sm:right-10 bottom-full -mb-[3px]"
-        />
-      </div>
+    <footer className="bg-oat/65 border-t border-sand mt-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
           {/* Бренд и философия с котом */}
           <div className="space-y-4">
-            <Link href="/" className="inline-flex items-center">
-              <BrandLogo size="footer" />
+            <Link href="/" className="inline-block">
+              <span className="font-serif text-[26px] font-semibold text-ink tracking-tight block leading-none">
+                {SITE_CONFIG.brandName}
+              </span>
+              <span className="text-[11px] text-muted tracking-wider uppercase mt-1 block">
+                Кострома · натуральный лён
+              </span>
             </Link>
             <p className="text-sm text-muted leading-relaxed">
               Семейный бренд текстиля из натурального костромского льна. Собственные коллекции
