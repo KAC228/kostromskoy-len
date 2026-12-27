@@ -66,7 +66,7 @@ export function CityModal() {
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Введите город (например, Салехард, Минск, Астана)..."
+            placeholder="Введите город (например, Москва, Казань, Екатеринбург)..."
             className="w-full pl-10 pr-24 py-2.5 rounded-btn bg-linen border border-sand text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:border-terracotta"
           />
           {query.trim() && (

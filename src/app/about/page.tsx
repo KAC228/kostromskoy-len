@@ -46,8 +46,8 @@ export default function AboutPage() {
             <li className="flex items-start gap-2.5">
               <CheckCircle2 className="w-4 h-4 text-sage shrink-0 mt-0.5" />
               <span>
-                <strong>Без наценок площадок:</strong> на сайте цены ниже, чем на маркетплейсах,
-                а каждый заказ уезжает в нашей фирменной упаковке.
+                <strong>Прямые цены и своя упаковка:</strong> заказываете напрямую у бренда, а
+                каждый заказ уезжает в нашей фирменной упаковке.
               </span>
             </li>
           </ul>

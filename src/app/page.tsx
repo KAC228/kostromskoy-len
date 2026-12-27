@@ -6,7 +6,9 @@ import {
   ArrowRight,
   CheckCircle2,
   MapPin,
+  MessageCircle,
   Package,
+  Send,
   ShieldCheck,
   Sparkles,
   Star,
@@ -34,73 +36,73 @@ export default function HomePage() {
 
   return (
     <div>
-      {/* 1. HERO */}
-      <section className="relative overflow-hidden bg-oat/50 border-b border-sand">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+      {/* 1. ОБЛОЖКА (HERO) */}
+      <section className="bg-oat/50 border-b border-sand">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            <div className="lg:col-span-6 space-y-6">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-milk border border-sand text-xs text-muted">
-                <MapPin className="w-3.5 h-3.5 text-terracotta" />
-                <span>Кострома · Красные Ряды, 1 · натуральный лён</span>
+            <div className="lg:col-span-6 space-y-5">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-milk border border-sand text-xs text-muted">
+                <MapPin className="w-3.5 h-3.5 text-terracotta shrink-0" />
+                <span>Кострома · Красные Ряды, 1</span>
               </div>
 
-              <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-medium text-ink leading-[1.06]">
-                Тёплый дом начинается с настоящего костромского льна
+              <h1 className="font-serif text-4xl sm:text-5xl lg:text-[54px] font-medium text-ink leading-[1.08]">
+                Настоящий костромской лён
               </h1>
 
-              <p className="text-base sm:text-lg text-muted leading-relaxed max-w-xl">
-                «Дом да Лён» — семейный бренд домашнего текстиля. Собственные коллекции одеял,
-                подушек и постельного белья, отшитые в Костроме по нашим стандартам, и лавка
-                уютного льна для всего дома.
+              <p className="text-base sm:text-lg text-muted leading-relaxed max-w-lg">
+                Одеяла, подушки и текстиль с честным составом для дома и подарков.
               </p>
 
-              <div className="flex flex-wrap items-center gap-3 pt-1">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1">
                 <Link
                   href="/catalog"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-btn bg-terracotta hover:bg-terracotta-dark text-milk text-sm font-medium transition-colors"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-btn bg-terracotta hover:bg-terracotta-dark text-milk text-sm font-medium transition-colors min-h-[44px]"
                 >
-                  <span>Перейти в каталог</span>
+                  <span>Выбрать в каталоге</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
                   href="/store"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-btn bg-milk hover:bg-oat border border-sand text-ink text-sm font-medium transition-colors"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-btn bg-milk hover:bg-oat border border-sand text-ink text-sm font-medium transition-colors min-h-[44px]"
                 >
                   <Store className="w-4 h-4 text-terracotta" />
                   <span>Магазин в Костроме</span>
                 </Link>
               </div>
 
-              <div className="pt-2 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-muted">
+              <div className="pt-1 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-muted">
                 <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-sage" />
-                  Без синтетических имитаций под видом льна
+                  <CheckCircle2 className="w-4 h-4 text-sage shrink-0" />
+                  Без синтетических имитаций
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-sage" />
-                  На сайте дешевле, чем на маркетплейсах
+                  <CheckCircle2 className="w-4 h-4 text-sage shrink-0" />
+                  Своя упаковка
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <CheckCircle2 className="w-4 h-4 text-sage shrink-0" />
+                  Доставка по всей России
                 </span>
               </div>
             </div>
 
-            <div className="lg:col-span-6">
+            <div className="lg:col-span-6 space-y-3">
               <div className="relative aspect-[4/3] sm:aspect-[5/4] rounded-card overflow-hidden border border-sand bg-oat">
                 <img
                   src={assetPath('/store/bed-display.webp')}
                   alt="Натуральное льняное постельное бельё и одеяла Дом да Лён"
                   className="w-full h-full object-cover"
                 />
-                <div className="absolute bottom-4 left-4 right-4 sm:left-6 sm:right-auto sm:max-w-xs p-4 rounded-btn bg-milk/92 backdrop-blur-sm border border-sand flex items-center gap-3">
+                <div className="hidden sm:flex absolute bottom-5 left-5 max-w-xs p-3.5 rounded-btn bg-milk/95 backdrop-blur-sm border border-sand items-center gap-3">
                   <img
                     src={assetPath('/logo.png')}
                     alt="Кот Дом да Лён"
-                    className="w-11 h-11 rounded-lg object-contain shrink-0 bg-linen p-1"
+                    className="w-10 h-10 rounded-lg object-contain shrink-0 bg-linen p-1"
                   />
                   <div className="text-xs">
-                    <p className="font-medium text-ink">Фирменная упаковка в каждом заказе</p>
-                    <p className="text-muted mt-0.5">
-                      Расчёт доставки в г. {city} прямо в корзине
-                    </p>
+                    <p className="font-medium text-ink">Фирменная упаковка</p>
+                    <p className="text-muted mt-0.5">Расчёт доставки в г. {city} в корзине</p>
                   </div>
                 </div>
               </div>
@@ -109,59 +111,65 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2. ПОЛОСА ПРЕИМУЩЕСТВ */}
+      {/* 2. ВЫГОДЫ */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 border-b border-sand/80">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-          <div className="p-4 rounded-card bg-milk border border-sand/80 space-y-1.5">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+          <div className="p-4 sm:p-5 rounded-card bg-milk border border-sand/80 flex flex-col justify-between gap-2">
             <ShieldCheck className="w-5 h-5 text-terracotta" />
-            <h2 className="font-serif text-xl font-medium text-ink">Настоящий лён</h2>
-            <p className="text-xs text-muted leading-relaxed">
-              Честный состав без удешевляющих подмен. Ткань дышит и служит годами.
-            </p>
+            <div>
+              <h2 className="font-serif text-lg sm:text-xl font-medium text-ink">Честный лён</h2>
+              <p className="text-xs text-muted mt-1 leading-relaxed">
+                Натуральное волокно без удешевляющих подмен.
+              </p>
+            </div>
           </div>
-          <div className="p-4 rounded-card bg-milk border border-sand/80 space-y-1.5">
+
+          <div className="p-4 sm:p-5 rounded-card bg-milk border border-sand/80 flex flex-col justify-between gap-2">
             <Sparkles className="w-5 h-5 text-terracotta" />
-            <h2 className="font-serif text-xl font-medium text-ink">Цены ниже площадок</h2>
-            <p className="text-xs text-muted leading-relaxed">
-              Напрямую на сайте без комиссий маркетплейсов и переплат.
-            </p>
+            <div>
+              <h2 className="font-serif text-lg sm:text-xl font-medium text-ink">Прямые цены</h2>
+              <p className="text-xs text-muted mt-1 leading-relaxed">
+                Заказ напрямую у семейного бренда без посредников.
+              </p>
+            </div>
           </div>
-          <div className="p-4 rounded-card bg-milk border border-sand/80 space-y-1.5">
-            <Package className="w-5 h-5 text-terracotta" />
-            <h2 className="font-serif text-xl font-medium text-ink">Своя упаковка</h2>
-            <p className="text-xs text-muted leading-relaxed">
-              Аккуратно складываем и упаковываем каждый заказ — удобно брать в подарок.
-            </p>
-          </div>
-          <div className="p-4 rounded-card bg-milk border border-sand/80 space-y-1.5">
+
+          <div className="p-4 sm:p-5 rounded-card bg-milk border border-sand/80 flex flex-col justify-between gap-2">
             <Truck className="w-5 h-5 text-terracotta" />
-            <h2 className="font-serif text-xl font-medium text-ink">Выбор доставки</h2>
-            <p className="text-xs text-muted leading-relaxed">
-              СДЭК, Почта России, Яндекс Доставка по РФ, в Беларусь и Казахстан.
-            </p>
+            <div>
+              <h2 className="font-serif text-lg sm:text-xl font-medium text-ink">Выбор доставки</h2>
+              <p className="text-xs text-muted mt-1 leading-relaxed">
+                СДЭК, Почта России и Яндекс Доставка до вашего города.
+              </p>
+            </div>
+          </div>
+
+          <div className="p-4 sm:p-5 rounded-card bg-milk border border-sand/80 flex flex-col justify-between gap-2">
+            <Package className="w-5 h-5 text-terracotta" />
+            <div>
+              <h2 className="font-serif text-lg sm:text-xl font-medium text-ink">Своя упаковка</h2>
+              <p className="text-xs text-muted mt-1 leading-relaxed">
+                Аккуратно собираем заказ — сразу можно дарить.
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 3. КАТЕГОРИИ */}
+      {/* 3. РАЗДЕЛЫ КАТАЛОГА */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-          <div>
-            <p className="text-xs uppercase tracking-[0.2em] text-muted mb-1.5">Ассортимент</p>
-            <h2 className="font-serif text-3xl sm:text-4xl font-medium text-ink">
-              Разделы каталога
-            </h2>
-          </div>
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
+          <h2 className="font-serif text-3xl sm:text-4xl font-medium text-ink">Каталог</h2>
           <Link
             href="/catalog"
             className="inline-flex items-center gap-1.5 text-sm font-medium text-terracotta hover:underline"
           >
-            <span>Смотреть все {products.length} товаров</span>
+            <span>Все {products.length} товаров</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
           {CATEGORIES.map((cat) => (
             <Link
               key={cat.slug}
@@ -176,15 +184,17 @@ export default function HomePage() {
                   className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500"
                 />
               </div>
-              <div className="p-4 flex-1 flex flex-col justify-between gap-2">
+              <div className="p-3.5 sm:p-4 flex-1 flex flex-col justify-between gap-2">
                 <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <h3 className="font-serif text-2xl font-medium text-ink group-hover:text-terracotta transition-colors">
+                  <div className="flex items-baseline justify-between gap-2">
+                    <h3 className="font-serif text-lg sm:text-2xl font-medium text-ink group-hover:text-terracotta transition-colors">
                       {cat.label}
                     </h3>
-                    <span className="text-xs text-muted">{counts[cat.slug] || 0}</span>
+                    <span className="text-xs text-muted shrink-0">{counts[cat.slug] || 0}</span>
                   </div>
-                  <p className="text-xs text-muted mt-1 leading-relaxed">{cat.shortDesc}</p>
+                  <p className="hidden sm:block text-xs text-muted mt-1 leading-relaxed line-clamp-2">
+                    {cat.shortDesc}
+                  </p>
                 </div>
                 <span className="text-[11px] text-sage font-medium">{cat.fulfillmentNote}</span>
               </div>
@@ -193,28 +203,23 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. ПОПУЛЯРНЫЕ ТОВАРЫ (ОПЛАТА СРАЗУ) */}
+      {/* 4. ХИТЫ В НАЛИЧИИ */}
       <section className="bg-oat/45 border-y border-sand py-12 sm:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-            <div>
-              <p className="text-xs uppercase tracking-[0.2em] text-muted mb-1.5">
-                В наличии с мгновенным оформлением
-              </p>
-              <h2 className="font-serif text-3xl sm:text-4xl font-medium text-ink">
-                Одеяла, подушки и постельное бельё
-              </h2>
-            </div>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
+            <h2 className="font-serif text-3xl sm:text-4xl font-medium text-ink">
+              В наличии сейчас
+            </h2>
             <Link
               href="/catalog?mode=instant"
               className="inline-flex items-center gap-1.5 text-sm font-medium text-terracotta hover:underline"
             >
-              <span>Все позиции в наличии</span>
+              <span>Все позиции для быстрого заказа</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
             {featuredProducts.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
@@ -222,9 +227,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. О БРЕНДЕ И ФИЛОСОФИЯ С КОТОМ */}
+      {/* 5. ДОКАЗАТЕЛЬСТВА */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center rounded-card bg-milk border border-sand p-6 sm:p-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center rounded-card bg-milk border border-sand p-5 sm:p-10">
           <div className="lg:col-span-5">
             <div className="aspect-[4/3] rounded-btn overflow-hidden bg-oat">
               <img
@@ -234,50 +239,65 @@ export default function HomePage() {
               />
             </div>
           </div>
-          <div className="lg:col-span-7 space-y-4">
-            <p className="text-xs uppercase tracking-[0.2em] text-muted">О бренде «Дом да Лён»</p>
+          <div className="lg:col-span-7 space-y-5">
             <h2 className="font-serif text-3xl sm:text-4xl font-medium text-ink leading-tight">
-              Семейное дело из Костромы, где любят настоящий лён и котиков
+              Почему «Дом да Лён»
             </h2>
-            <p className="text-sm sm:text-base text-muted leading-relaxed">
-              Мы сами разрабатываем и заказываем пошив наших одеял, подушек и комплектов
-              постельного белья, а для зала магазина в Костроме вручную отбираем лучшие изделия
-              у проверенных костромских мастеров. Для нас важно, чтобы за словом «лён» стояла
-              настоящая льняная нить, а не синтетика под его видом.
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div className="p-3.5 rounded-btn bg-linen border border-sand/70">
+                <p className="font-medium text-sm text-ink">Свои коллекции</p>
+                <p className="text-xs text-muted mt-1">
+                  Одеяла, подушки и бельё отшиваются специально для нас.
+                </p>
+              </div>
+              <div className="p-3.5 rounded-btn bg-linen border border-sand/70">
+                <p className="font-medium text-sm text-ink">Ручной отбор</p>
+                <p className="text-xs text-muted mt-1">
+                  Проверяем плотность ткани и швы для зала магазина.
+                </p>
+              </div>
+              <div className="p-3.5 rounded-btn bg-linen border border-sand/70">
+                <p className="font-medium text-sm text-ink">Живая лавка</p>
+                <p className="text-xs text-muted mt-1">
+                  Открыты ежедневно в центре Костромы на Красных Рядах, 1.
+                </p>
+              </div>
+            </div>
+
+            <p className="text-sm text-muted leading-relaxed">
+              Рыжий кот на нашем логотипе — не случайность: коты в нашей семье первыми проверяют
+              мягкость льна и безошибочно выбирают натуральные ткани.
             </p>
-            <p className="text-sm sm:text-base text-muted leading-relaxed">
-              Наш символ — рыжий кот с цветком льна. Коты в нашей семье — тихая философия уюта:
-              они первыми проверяют мягкость пледа и безошибочно выбирают натуральные ткани.
-            </p>
-            <div className="pt-2 flex flex-wrap gap-3">
+
+            <div className="flex flex-wrap gap-3">
               <Link
                 href="/about"
                 className="px-5 py-2.5 rounded-btn bg-ink text-milk text-sm font-medium hover:bg-ink/90 transition-colors"
               >
-                Подробнее о нас
+                О бренде
               </Link>
               <Link
                 href="/care"
                 className="px-5 py-2.5 rounded-btn bg-linen border border-sand text-ink text-sm font-medium hover:bg-oat transition-colors"
               >
-                Как ухаживать за льном
+                Уход за льном
               </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 6. ОФЛАЙН-МАГАЗИН В КОСТРОМЕ */}
+      {/* 6. ОФЛАЙН-МАГАЗИН */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 sm:pb-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-5 space-y-4">
-            <p className="text-xs uppercase tracking-[0.2em] text-muted">Офлайн-лавка</p>
             <h2 className="font-serif text-3xl sm:text-4xl font-medium text-ink">
-              Магазин «Дом да Лён» на Красных Рядах
+              Лавка в Костроме
             </h2>
             <p className="text-sm sm:text-base text-muted leading-relaxed">
-              Если вы в Костроме или приехали в гости — заходите потрогать ткань вживую,
-              выбрать скатерть, полотенца, одежду или привезти домой костромской мёд и травяной чай.
+              Приходите потрогать ткань вживую, сравнить оттенки, выбрать скатерть, полотенца,
+              одежду или привезти домой костромской мёд и чай.
             </p>
             <div className="p-4 rounded-btn bg-milk border border-sand space-y-1 text-sm">
               <p className="font-medium text-ink">{SITE_CONFIG.address}</p>
@@ -288,7 +308,7 @@ export default function HomePage() {
                 href="/store"
                 className="px-5 py-2.5 rounded-btn bg-terracotta text-milk text-sm font-medium hover:bg-terracotta-dark transition-colors"
               >
-                Фото и маршрут
+                Маршрут и фото
               </Link>
               <button
                 type="button"
@@ -300,7 +320,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="lg:col-span-7 grid grid-cols-2 gap-4">
+          <div className="lg:col-span-7 grid grid-cols-2 gap-3 sm:gap-4">
             <div className="aspect-[4/3] rounded-card overflow-hidden border border-sand bg-oat">
               <img
                 src={assetPath('/store/aisle.webp')}
@@ -322,35 +342,32 @@ export default function HomePage() {
       </section>
 
       {/* 7. ОТЗЫВЫ */}
-      <section className="bg-oat/45 border-t border-sand py-12 sm:py-14">
+      <section className="bg-oat/45 border-y border-sand py-12 sm:py-14">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-            <div>
-              <p className="text-xs uppercase tracking-[0.2em] text-muted mb-1.5">Доверие</p>
-              <h2 className="font-serif text-3xl sm:text-4xl font-medium text-ink">
-                Отзывы покупателей
-              </h2>
-            </div>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
+            <h2 className="font-serif text-3xl sm:text-4xl font-medium text-ink">
+              Оценки покупателей
+            </h2>
             <Link
               href="/reviews"
               className="inline-flex items-center gap-1.5 text-sm font-medium text-terracotta hover:underline"
             >
-              <span>Все отзывы и оценки</span>
+              <span>Все отзывы</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
             {[
               {
                 author: 'Елена М., Москва',
                 source: 'Wildberries',
-                text: 'Брала одеяло «Подснежник» и подушки. Под ним совершенно не жарко, ткань плотная и очень приятная к телу. Отдельное спасибо за аккуратную упаковку.',
+                text: 'Брала одеяло «Подснежник» и подушки. Под ним не жарко, ткань плотная и очень приятная к телу. Спасибо за аккуратную упаковку.',
               },
               {
                 author: 'Ольга С., Ярославль',
                 source: 'Яндекс Карты',
-                text: 'Заезжали в магазин на Красных Рядах по пути. Огромный выбор настоящего льна, хозяйка помогла подобрать скатерть и полотенца в подарок.',
+                text: 'Заезжали в магазин на Красных Рядах по пути. Огромный выбор настоящего льна, помогли подобрать скатерть и полотенца в подарок.',
               },
               {
                 author: 'Наталья К., Екатеринбург',
@@ -360,19 +377,53 @@ export default function HomePage() {
             ].map((rev) => (
               <div
                 key={rev.author}
-                className="p-5 rounded-card bg-milk border border-sand space-y-3"
+                className="p-5 rounded-card bg-milk border border-sand flex flex-col justify-between gap-4"
               >
-                <div className="flex items-center gap-1 text-terracotta">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="w-4 h-4 fill-terracotta" />
-                  ))}
+                <div className="space-y-3">
+                  <div className="flex items-center gap-1 text-terracotta">
+                    {[...Array(5)].map((_, i) => (
+                      <Star key={i} className="w-4 h-4 fill-terracotta" />
+                    ))}
+                  </div>
+                  <p className="text-sm text-ink leading-relaxed">«{rev.text}»</p>
                 </div>
-                <p className="text-sm text-ink leading-relaxed">«{rev.text}»</p>
-                <div className="text-xs text-muted pt-1">
+                <div className="text-xs text-muted pt-2 border-t border-sand/60">
                   <span className="font-medium text-ink">{rev.author}</span> · {rev.source}
                 </div>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 8. ФИНАЛЬНЫЙ CTA */}
+      <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16">
+        <div className="rounded-card bg-milk border border-sand p-6 sm:p-10 text-center space-y-4">
+          <h2 className="font-serif text-3xl sm:text-4xl font-medium text-ink">
+            Поможем выбрать размер
+          </h2>
+          <p className="text-sm sm:text-base text-muted max-w-lg mx-auto">
+            Напишите нам — подскажем по плотности ткани, расцветкам в зале и доставке в ваш город.
+          </p>
+          <div className="flex flex-col sm:flex-row justify-center gap-3 pt-2">
+            <a
+              href={SITE_CONFIG.telegramUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-btn bg-ink text-milk text-sm font-medium hover:bg-ink/90 transition-colors min-h-[44px]"
+            >
+              <Send className="w-4 h-4" />
+              <span>Написать в Telegram</span>
+            </a>
+            <a
+              href={SITE_CONFIG.vkMessagesUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-btn bg-linen border border-sand text-ink text-sm font-medium hover:bg-oat transition-colors min-h-[44px]"
+            >
+              <MessageCircle className="w-4 h-4 text-flax" />
+              <span>Написать ВКонтакте</span>
+            </a>
           </div>
         </div>
       </section>

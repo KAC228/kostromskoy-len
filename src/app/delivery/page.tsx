@@ -25,8 +25,7 @@ export default function DeliveryPage() {
           <h2 className="font-serif text-2xl font-medium text-ink">Доставка</h2>
           <p className="text-sm text-muted leading-relaxed">
             Отправляем заказы СДЭК (до ПВЗ или курьером), Почтой России и Яндекс Доставкой по
-            всей России (включая ЯНАО и Дальний Восток), а также в Беларусь и Казахстан.
-            Самовывоз в Костроме ({SITE_CONFIG.address}) — бесплатно.
+            всей России. Самовывоз в Костроме ({SITE_CONFIG.address}) — бесплатно.
           </p>
         </div>
 

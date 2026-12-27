@@ -36,7 +36,7 @@ export function Header() {
             </button>
             <span className="hidden sm:inline text-milk/40">·</span>
             <span className="hidden sm:inline text-milk/75">
-              Доставка по РФ, Беларуси и Казахстану
+              Доставка по всей России
             </span>
           </div>
           <div className="hidden md:flex items-center gap-3 text-milk/80">

@@ -1,10 +1,4 @@
-export type ShippingZone =
-  | 'kostroma'
-  | 'center'
-  | 'regions'
-  | 'remote'
-  | 'belarus'
-  | 'kazakhstan';
+export type ShippingZone = 'kostroma' | 'center' | 'regions' | 'remote';
 
 export interface CityInfo {
   name: string;
@@ -38,19 +32,11 @@ export const POPULAR_CITIES: CityInfo[] = [
   { name: 'Пермь', region: 'Пермский край', zone: 'regions' },
   { name: 'Уфа', region: 'Республика Башкортостан', zone: 'regions' },
   { name: 'Тюмень', region: 'Тюменская область', zone: 'regions' },
-  { name: 'Салехард', region: 'ЯНАО', zone: 'remote' },
-  { name: 'Новый Уренгой', region: 'ЯНАО', zone: 'remote' },
   { name: 'Сургут', region: 'ХМАО', zone: 'remote' },
   { name: 'Мурманск', region: 'Мурманская область', zone: 'remote' },
   { name: 'Красноярск', region: 'Красноярский край', zone: 'remote' },
   { name: 'Владивосток', region: 'Приморский край', zone: 'remote' },
   { name: 'Хабаровск', region: 'Хабаровский край', zone: 'remote' },
-  { name: 'Минск', region: 'Беларусь', zone: 'belarus' },
-  { name: 'Брест', region: 'Беларусь', zone: 'belarus' },
-  { name: 'Гомель', region: 'Беларусь', zone: 'belarus' },
-  { name: 'Астана', region: 'Казахстан', zone: 'kazakhstan' },
-  { name: 'Алматы', region: 'Казахстан', zone: 'kazakhstan' },
-  { name: 'Караганда', region: 'Казахстан', zone: 'kazakhstan' },
 ];
 
 export function resolveCityZone(cityName: string): ShippingZone {
@@ -59,9 +45,7 @@ export function resolveCityZone(cityName: string): ShippingZone {
   if (known) return known.zone;
 
   if (/костром/i.test(clean)) return 'kostroma';
-  if (/минск|брест|гомель|витебск|гродно|могил[её]в|беларус/i.test(clean)) return 'belarus';
-  if (/астан|алмат|караганд|шымкент|актобе|павлодар|казахстан/i.test(clean)) return 'kazakhstan';
-  if (/янао|салехард|уренгой|ноябрьск|надым|хмао|сургут|нижневартовск|норильск|якутск|магадан|камчат|сахалин|владивосток|хабаровск|мурманск|архангельск|воркут/i.test(clean)) {
+  if (/хмао|сургут|нижневартовск|норильск|якутск|магадан|камчат|сахалин|владивосток|хабаровск|мурманск|архангельск|воркут/i.test(clean)) {
     return 'remote';
   }
   if (/москв|питер|петербург|ярослав|иванов|владимир|твер|тула|калуг|рязан|нижн|вологд/i.test(clean)) {
@@ -101,18 +85,6 @@ const BASE_RATES: Record<
     cdekPvz: [890, 160, '6–10 дней'],
     cdekCourier: [1250, 190, '7–12 дней'],
     post: [760, 120, '7–14 дней'],
-    yandex: null,
-  },
-  belarus: {
-    cdekPvz: [690, 130, '4–7 дней'],
-    cdekCourier: [980, 160, '5–8 дней'],
-    post: [840, 150, '7–12 дней'],
-    yandex: null,
-  },
-  kazakhstan: {
-    cdekPvz: [820, 155, '5–9 дней'],
-    cdekCourier: [1150, 185, '6–10 дней'],
-    post: [960, 175, '8–14 дней'],
     yandex: null,
   },
 };

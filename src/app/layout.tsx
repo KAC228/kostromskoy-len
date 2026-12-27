@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Cormorant_Garamond, Inter } from 'next/font/google';
+import { Lora, Manrope } from 'next/font/google';
 import './globals.css';
 import { StoreProvider } from '@/context/StoreContext';
 import { Header } from '@/components/Header';
@@ -9,24 +9,24 @@ import { CityModal } from '@/components/CityModal';
 import { SITE_CONFIG } from '@/lib/site-config';
 import { assetPath } from '@/lib/paths';
 
-const cormorant = Cormorant_Garamond({
+const lora = Lora({
   subsets: ['cyrillic', 'latin'],
   weight: ['400', '500', '600', '700'],
-  variable: '--font-cormorant',
+  variable: '--font-lora',
   display: 'swap',
 });
 
-const inter = Inter({
+const manrope = Manrope({
   subsets: ['cyrillic', 'latin'],
-  weight: ['300', '400', '500', '600'],
-  variable: '--font-inter',
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-manrope',
   display: 'swap',
 });
 
 export const metadata: Metadata = {
   title: `${SITE_CONFIG.brandName} — Натуральный костромской лён для дома`,
   description:
-    'Семейный магазин натурального костромского льна: льняные одеяла, подушки, постельное бельё, пледы и столовый текстиль. Доставка по России, Беларуси и Казахстану.',
+    'Семейный магазин натурального костромского льна: льняные одеяла, подушки, постельное бельё, пледы и столовый текстиль. Доставка по всей России.',
   icons: {
     icon: assetPath('/logo.png'),
   },
@@ -38,7 +38,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ru" className={`${cormorant.variable} ${inter.variable}`}>
+    <html lang="ru" className={`${lora.variable} ${manrope.variable}`}>
       <body className="min-h-screen flex flex-col bg-linen text-ink antialiased">
         <StoreProvider>
           <Header />

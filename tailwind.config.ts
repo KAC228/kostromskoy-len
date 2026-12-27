@@ -21,8 +21,8 @@ const config: Config = {
         flax: '#6A849A',
       },
       fontFamily: {
-        serif: ['var(--font-cormorant)', 'Georgia', 'serif'],
-        sans: ['var(--font-inter)', 'system-ui', '-apple-system', 'sans-serif'],
+        serif: ['var(--font-lora)', 'Georgia', 'serif'],
+        sans: ['var(--font-manrope)', 'system-ui', '-apple-system', 'sans-serif'],
       },
       borderRadius: {
         card: '18px',

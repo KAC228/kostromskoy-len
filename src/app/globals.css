@@ -10,14 +10,14 @@
   }
 
   body {
-    font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+    font-family: var(--font-manrope), system-ui, -apple-system, sans-serif;
     background-color: #f8f4ed;
     color: #27221e;
     overflow-x: hidden;
   }
 
   h1, h2, h3, .font-serif {
-    font-family: var(--font-cormorant), Georgia, serif;
+    font-family: var(--font-lora), Georgia, serif;
   }
 }
 
