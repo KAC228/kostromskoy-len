@@ -67,8 +67,8 @@ export default function HomePage() {
           <div className="lg:col-span-7">
             <div className="aspect-[4/3] sm:aspect-[16/11] rounded-2xl overflow-hidden bg-oat">
               <img
-                src={assetPath('/store/hero-linen.webp')}
-                alt="Натуральное льняное постельное бельё и одеяла Дом да Лён"
+                src={assetPath('/store/cat-plush-bed.webp')}
+                alt="Рыжий кот на натуральном кружевном льняном покрывале Дом да Лён"
                 className="w-full h-full object-cover"
               />
             </div>
@@ -183,8 +183,8 @@ export default function HomePage() {
             <div className="lg:col-span-5">
               <div className="aspect-[4/3] rounded-2xl overflow-hidden bg-milk">
                 <img
-                  src={assetPath('/store/cat-plush-bed.webp')}
-                  alt="Рыжий кот на светлом льняном покрывале Дом да Лён"
+                  src={assetPath('/store/bed-lace.webp')}
+                  alt="Фактура натурального костромского льна и кружева"
                   loading="lazy"
                   className="w-full h-full object-cover"
                 />

@@ -16,7 +16,7 @@ const CATEGORY_MAP = {
   'Одеяла': { slug: 'blankets', label: 'Одеяла', fulfillment: 'instant', weightKg: 2.4 },
   'Электроодеяла': { slug: 'blankets', label: 'Одеяла', fulfillment: 'instant', weightKg: 2.4 },
   'Подушки': { slug: 'pillows', label: 'Подушки', fulfillment: 'instant', weightKg: 1.2 },
-  'Подушки декоративные': { slug: 'pillows', label: 'Подушки', fulfillment: 'confirm', weightKg: 0.9 },
+  'Подушки декоративные': { slug: 'home', label: 'Для дома и подарков', fulfillment: 'confirm', weightKg: 0.6 },
   'Постельное бельё': { slug: 'bedding', label: 'Постельное бельё', fulfillment: 'instant', weightKg: 2.2 },
   'Наволочки, простыни, пододеяльники': { slug: 'bedding', label: 'Постельное бельё', fulfillment: 'instant', weightKg: 1.1 },
   'Пледы': { slug: 'plaids', label: 'Пледы и покрывала', fulfillment: 'confirm', weightKg: 1.8 },
@@ -182,6 +182,10 @@ async function main() {
       !/покрывал/i.test(item.name || '')
     ) {
       meta = { slug: 'blankets', label: 'Одеяла', fulfillment: 'instant', weightKg: 2.4 };
+    }
+
+    if (/сидушк/i.test(item.name || '')) {
+      meta = { slug: 'home', label: 'Для дома и подарков', fulfillment: 'confirm', weightKg: 0.6 };
     }
 
     const images = [];
