@@ -190,8 +190,8 @@ export default function HomePage() {
             <div className="lg:col-span-5">
               <div className="aspect-[4/3] rounded-2xl overflow-hidden bg-milk">
                 <img
-                  src={assetPath('/store/bed-lace.webp')}
-                  alt="Фактура натурального костромского льна и кружева"
+                  src={assetPath('/store/cat-plush-bed.webp')}
+                  alt="Рыжий кот на светлом кружевном льняном покрывале Дом да Лён"
                   loading="lazy"
                   className="w-full h-full object-cover"
                 />
