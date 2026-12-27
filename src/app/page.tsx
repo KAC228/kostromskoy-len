@@ -41,7 +41,8 @@ export default function HomePage() {
           Дом да Лён — гармония уюта. Настоящий костромской лён
         </h1>
 
-        <div className="rounded-2xl sm:rounded-3xl overflow-hidden bg-[#F6EFE5] border border-sand/60 md:border-0">
+        {/* Десктоп и планшет: широкий баннер с кнопками поверх правой части */}
+        <div className="hidden md:block rounded-3xl overflow-hidden bg-[#F6EFE5]">
           <div className="relative aspect-[1024/409]">
             <img
               src={assetPath('/store/hero-banner.webp')}
@@ -49,7 +50,7 @@ export default function HomePage() {
               className="w-full h-full object-cover"
             />
 
-            <div className="hidden md:flex absolute left-[57%] right-[3%] top-[61%] items-center justify-center gap-2 lg:gap-3">
+            <div className="flex absolute left-[57%] right-[3%] top-[61%] items-center justify-center gap-2 lg:gap-3">
               <Link
                 href="/catalog"
                 className="inline-flex items-center justify-center gap-1.5 px-4 py-2 lg:px-5 lg:py-2.5 rounded-xl bg-[#2F3A22] hover:bg-[#232C19] text-milk text-xs lg:text-sm font-medium shadow-sm transition-colors whitespace-nowrap"
@@ -66,9 +67,24 @@ export default function HomePage() {
               </Link>
             </div>
           </div>
+        </div>
 
-          <div className="md:hidden px-3 py-2.5 bg-[#F6EFE5] border-t border-[#E7DDD0]">
-            <div className="grid grid-cols-2 gap-2">
+        {/* Мобильные: высокая цельная карточка с чётким заголовком, кнопками и крупным фото кота */}
+        <div className="md:hidden rounded-2xl overflow-hidden border border-[#E7DDD0] bg-gradient-to-b from-[#F5EADC] via-[#F2E4D1] to-[#EBD9C1]">
+          <div className="px-4 pt-6 pb-4 text-center">
+            <p className="font-serif text-[34px] leading-none font-semibold text-[#2F3A22] tracking-tight">
+              дом да лён
+            </p>
+            <p className="mt-2 text-xs tracking-[0.24em] text-[#2F3A22]/85">
+              гармония уюта
+            </p>
+            <div className="mt-3 flex items-center justify-center gap-3 text-[#6B7458]">
+              <span className="h-px w-14 bg-[#6B7458]/40" />
+              <span className="text-xs leading-none">♥</span>
+              <span className="h-px w-14 bg-[#6B7458]/40" />
+            </div>
+
+            <div className="mt-4 grid grid-cols-2 gap-2">
               <Link
                 href="/catalog"
                 className="inline-flex items-center justify-center gap-1 px-2.5 py-2.5 rounded-xl bg-[#2F3A22] hover:bg-[#232C19] text-milk text-[12px] sm:text-sm font-medium leading-tight text-center transition-colors"
@@ -78,12 +94,21 @@ export default function HomePage() {
               </Link>
               <Link
                 href="/store"
-                className="inline-flex items-center justify-center gap-1 px-2.5 py-2.5 rounded-xl bg-milk hover:bg-milk/80 text-ink border border-[#DFD5C7] text-[12px] sm:text-sm font-medium leading-tight text-center transition-colors"
+                className="inline-flex items-center justify-center gap-1 px-2.5 py-2.5 rounded-xl bg-milk/95 hover:bg-milk text-ink border border-[#DDD2C2] text-[12px] sm:text-sm font-medium leading-tight text-center transition-colors"
               >
                 <Store className="w-3.5 h-3.5 shrink-0 text-[#2F3A22]" />
                 <span>Магазин в Костроме</span>
               </Link>
             </div>
+          </div>
+
+          <div className="relative aspect-[4/3]">
+            <img
+              src={assetPath('/store/hero-banner-mobile.webp')}
+              alt="Рыжий кот Дом да Лён на льняном текстиле с ромашками"
+              className="w-full h-full object-cover"
+            />
+            <div className="pointer-events-none absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-[#EBD9C1] to-transparent" />
           </div>
         </div>
       </section>
