@@ -111,8 +111,7 @@ export function CartDrawer() {
                         {item.name}
                       </Link>
                       <p className="text-xs text-muted mt-0.5">
-                        {item.sizeLabel} ·{' '}
-                        {item.fulfillment === 'instant' ? 'в наличии' : 'из зала магазина'}
+                        {item.sizeLabel}
                       </p>
                       <div className="mt-2 flex items-center justify-between gap-2">
                         <div className="inline-flex items-center rounded-lg border border-sand bg-milk">

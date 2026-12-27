@@ -8,8 +8,8 @@ const STORE_PHOTOS = [
   { src: '/store/sign.webp', alt: 'Вывеска магазина Дом да Лён' },
   { src: '/store/aisle.webp', alt: 'Зал магазина в Костроме' },
   { src: '/store/quilts-shelf.webp', alt: 'Стеллаж с льняными одеялами' },
-  { src: '/store/bed-display.webp', alt: 'Витрина постельного белья' },
-  { src: '/store/pillows.webp', alt: 'Подушки из натурального льна' },
+  { src: '/store/hall-logo.webp', alt: 'Зал и стойка магазина Дом да Лён' },
+  { src: '/store/own-production.webp', alt: 'Стеллаж с коллекциями одеял и текстиля' },
   { src: '/store/window-tea.webp', alt: 'Витрина с травяным чаем и мёдом' },
 ];
 
@@ -24,7 +24,7 @@ export default function StorePage() {
           </h1>
           <p className="text-base text-muted leading-relaxed">
             У нас в зале можно вживую потрогать плотность ткани, сравнить оттенки небелёного и
-            умягчённого льна, выбрать скатерть, одежду, полотенца, а также забрать интернет-заказ
+            умягчённого льна, выбрать скатерть, плед или полотенца, а также забрать интернет-заказ
             самовывозом без платы за доставку.
           </p>
 

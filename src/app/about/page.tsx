@@ -39,8 +39,8 @@ export default function AboutPage() {
             <li className="flex items-start gap-2.5">
               <CheckCircle2 className="w-4 h-4 text-sage shrink-0 mt-0.5" />
               <span>
-                <strong>Тщательный отбор для зала:</strong> скатерти, полотенца, пледы, одежду и
-                аксессуары отбираем лично, проверяя плотность нити, швы и посадку.
+                <strong>Тщательный отбор для зала:</strong> скатерти, полотенца, пледы и домашний
+                текстиль отбираем лично, проверяя плотность нити, швы и аккуратность отделки.
               </span>
             </li>
             <li className="flex items-start gap-2.5">
