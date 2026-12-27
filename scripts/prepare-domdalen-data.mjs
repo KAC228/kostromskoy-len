@@ -40,6 +40,17 @@ const CATEGORY_MAP = {
   'Соль': { slug: 'home', label: 'Для дома и подарков', fulfillment: 'confirm', weightKg: 0.5 },
 };
 
+const CATEGORY_FALLBACK = {
+  blankets: '/store/cat-blankets.webp',
+  pillows: '/store/cat-pillows.webp',
+  bedding: '/store/cat-bedding.webp',
+  plaids: '/store/cat-plaids.webp',
+  table: '/store/cat-table.webp',
+  towels: '/store/cat-towels.webp',
+  kitchen: '/store/cat-kitchen.webp',
+  home: '/store/window-tea.webp',
+};
+
 const VIDEO_KEYWORDS = [
   { file: 'аврора.mp4', slug: 'avrora.mp4', keyword: 'аврора' },
   { file: 'адажио.mp4', slug: 'adazhio.mp4', keyword: 'адажио' },
@@ -153,19 +164,42 @@ async function main() {
   for (let i = 0; i < items.length; i++) {
     const item = items[i];
     const id = String(item.id);
-    const meta = CATEGORY_MAP[item.category] || {
+    let meta = CATEGORY_MAP[item.category] || {
       slug: 'home',
       label: 'Для дома и подарков',
       fulfillment: 'confirm',
       weightKg: 0.6,
     };
 
+    if (
+      item.category === 'Одеяла, пледы и покрывала' &&
+      /^одеял/i.test((item.name || '').trim()) &&
+      !/покрывал/i.test(item.name || '')
+    ) {
+      meta = { slug: 'blankets', label: 'Одеяла', fulfillment: 'instant', weightKg: 2.4 };
+    }
+
     const images = [];
     const suffixes = ['', '-2', '-3'];
-    for (const suf of suffixes) {
+    const vkPhotos = Array.isArray(item.photos) ? item.photos : [];
+    for (let sIdx = 0; sIdx < suffixes.length; sIdx++) {
+      const suf = suffixes[sIdx];
       const srcWebp = path.join(PHOTOS_DIR, `${id}${suf}.webp`);
       const outName = `${id}${suf}.webp`;
       const destWebp = path.join(OUT_IMG_DIR, outName);
+
+      if (!fs.existsSync(srcWebp) && vkPhotos[sIdx]) {
+        try {
+          const res = await fetch(vkPhotos[sIdx], { signal: AbortSignal.timeout(15000) });
+          if (res.ok) {
+            const buf = Buffer.from(await res.arrayBuffer());
+            await sharp(buf).rotate().webp({ quality: 86 }).toFile(srcWebp);
+          }
+        } catch (err) {
+          console.warn(`Не удалось скачать фото ${id}${suf}: ${err.message}`);
+        }
+      }
+
       if (fs.existsSync(srcWebp)) {
         if (!fs.existsSync(destWebp)) {
           await optimizeImage(srcWebp, destWebp);
@@ -177,7 +211,7 @@ async function main() {
 
     if (images.length === 0) {
       missingCount++;
-      images.push('/store/bed-display.webp');
+      images.push(CATEGORY_FALLBACK[meta.slug] || '/store/cat-bedding.webp');
     }
 
     const nameLower = (item.name || '').toLowerCase();

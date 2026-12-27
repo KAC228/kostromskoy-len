@@ -67,7 +67,7 @@ export default function HomePage() {
           <div className="lg:col-span-7">
             <div className="aspect-[4/3] sm:aspect-[16/11] rounded-2xl overflow-hidden bg-oat">
               <img
-                src={assetPath('/store/bed-display.webp')}
+                src={assetPath('/store/hero-linen.webp')}
                 alt="Натуральное льняное постельное бельё и одеяла Дом да Лён"
                 className="w-full h-full object-cover"
               />
@@ -183,8 +183,8 @@ export default function HomePage() {
             <div className="lg:col-span-5">
               <div className="aspect-[4/3] rounded-2xl overflow-hidden bg-milk">
                 <img
-                  src={assetPath('/store/bed-lace.webp')}
-                  alt="Фактура натурального костромского льна"
+                  src={assetPath('/store/cat-plush-bed.webp')}
+                  alt="Рыжий кот на светлом льняном покрывале Дом да Лён"
                   loading="lazy"
                   className="w-full h-full object-cover"
                 />
@@ -298,7 +298,7 @@ export default function HomePage() {
           <div className="lg:col-span-7 grid grid-cols-2 gap-4">
             <div className="aspect-[4/3] rounded-2xl overflow-hidden bg-oat">
               <img
-                src={assetPath('/store/aisle.webp')}
+                src={assetPath('/store/hall-logo.webp')}
                 alt="Зал магазина Дом да Лён в Костроме"
                 loading="lazy"
                 className="w-full h-full object-cover"
@@ -306,8 +306,8 @@ export default function HomePage() {
             </div>
             <div className="aspect-[4/3] rounded-2xl overflow-hidden bg-oat">
               <img
-                src={assetPath('/store/sign.webp')}
-                alt="Вывеска магазина Дом да Лён на Красных Рядах"
+                src={assetPath('/store/own-production.webp')}
+                alt="Собственные коллекции одеял и текстиля в магазине Дом да Лён"
                 loading="lazy"
                 className="w-full h-full object-cover"
               />
