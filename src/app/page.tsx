@@ -34,45 +34,52 @@ export default function HomePage() {
 
   return (
     <div className="bg-milk">
-      {/* 1. ОБЛОЖКА (HERO) — чистый белый фон, крупная фотография без рамок и наклеек */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12 sm:pt-14 sm:pb-16 lg:pt-16 lg:pb-20">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          <div className="lg:col-span-5 space-y-6">
-            <h1 className="font-serif text-4xl sm:text-5xl lg:text-[56px] font-medium text-ink leading-[1.05] tracking-tight">
-              Настоящий костромской лён
-            </h1>
+      {/* 1. ОБЛОЖКА (HERO) — фирменный баннер «Дом да Лён» с кнопками вместо подписи */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-10 sm:pt-8 sm:pb-12">
+        <h1 className="sr-only">
+          Дом да Лён — гармония уюта. Настоящий костромской лён
+        </h1>
 
-            <p className="text-base sm:text-lg text-muted leading-relaxed max-w-md">
-              Одеяла, подушки и текстиль с честным составом для дома и подарков.
-            </p>
+        <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden bg-[#EFE6D8] aspect-[1024/409]">
+          <img
+            src={assetPath('/store/hero-banner.webp')}
+            alt="Дом да Лён — гармония уюта"
+            className="w-full h-full object-cover"
+          />
 
-            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1">
-              <Link
-                href="/catalog"
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-terracotta hover:bg-terracotta-dark text-milk text-sm font-medium transition-colors min-h-[46px]"
-              >
-                <span>Выбрать в каталоге</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-              <Link
-                href="/store"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-oat hover:bg-sand/70 text-ink text-sm font-medium transition-colors min-h-[46px]"
-              >
-                <Store className="w-4 h-4 text-terracotta" />
-                <span>Магазин в Костроме</span>
-              </Link>
-            </div>
+          <div className="hidden md:flex absolute left-[57%] right-[3%] top-[61%] items-center justify-center gap-2 lg:gap-3">
+            <Link
+              href="/catalog"
+              className="inline-flex items-center justify-center gap-1.5 px-4 py-2 lg:px-5 lg:py-2.5 rounded-xl bg-[#2F3A22] hover:bg-[#232C19] text-milk text-xs lg:text-sm font-medium shadow-sm transition-colors whitespace-nowrap"
+            >
+              <span>Выбрать в каталоге</span>
+              <ArrowRight className="w-3.5 h-3.5 lg:w-4 lg:h-4" />
+            </Link>
+            <Link
+              href="/store"
+              className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 lg:px-4 lg:py-2.5 rounded-xl bg-milk/92 hover:bg-milk text-ink border border-ink/15 backdrop-blur-sm text-xs lg:text-sm font-medium shadow-sm transition-colors whitespace-nowrap"
+            >
+              <Store className="w-3.5 h-3.5 lg:w-4 lg:h-4 text-[#2F3A22]" />
+              <span>Магазин в Костроме</span>
+            </Link>
           </div>
+        </div>
 
-          <div className="lg:col-span-7">
-            <div className="aspect-[4/3] sm:aspect-[16/11] rounded-2xl overflow-hidden bg-oat">
-              <img
-                src={assetPath('/store/cat-plush-bed.webp')}
-                alt="Рыжий кот на натуральном кружевном льняном покрывале Дом да Лён"
-                className="w-full h-full object-cover"
-              />
-            </div>
-          </div>
+        <div className="flex md:hidden flex-col sm:flex-row gap-2.5 mt-3">
+          <Link
+            href="/catalog"
+            className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#2F3A22] hover:bg-[#232C19] text-milk text-sm font-medium transition-colors"
+          >
+            <span>Выбрать в каталоге</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+          <Link
+            href="/store"
+            className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-oat hover:bg-sand/70 text-ink text-sm font-medium transition-colors"
+          >
+            <Store className="w-4 h-4 text-[#2F3A22]" />
+            <span>Магазин в Костроме</span>
+          </Link>
         </div>
       </section>
 
