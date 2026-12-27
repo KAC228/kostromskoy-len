@@ -2,7 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { MessageCircle, Send } from 'lucide-react';
 import { SITE_CONFIG } from '@/lib/site-config';
-import { assetPath } from '@/lib/paths';
+import { BrandLogo } from '@/components/BrandLogo';
 
 export function Footer() {
   return (
@@ -11,18 +11,8 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
           {/* Бренд и философия с котом */}
           <div className="space-y-4">
-            <Link href="/" className="inline-flex items-center gap-3">
-              <img
-                src={assetPath('/logo.png')}
-                alt="Дом да Лён"
-                className="w-11 h-11 rounded-xl bg-milk p-1 border border-sand object-contain"
-              />
-              <div>
-                <span className="font-serif text-2xl font-semibold text-ink block leading-none">
-                  {SITE_CONFIG.brandName}
-                </span>
-                <span className="text-xs text-muted">Кострома · натуральный лён</span>
-              </div>
+            <Link href="/" className="inline-flex items-center">
+              <BrandLogo size="footer" />
             </Link>
             <p className="text-sm text-muted leading-relaxed">
               Семейный бренд текстиля из натурального костромского льна. Собственные коллекции

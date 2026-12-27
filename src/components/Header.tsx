@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { MapPin, Menu, Search, ShoppingBag, X } from 'lucide-react';
 import { SITE_CONFIG } from '@/lib/site-config';
-import { assetPath } from '@/lib/paths';
+import { BrandLogo } from '@/components/BrandLogo';
 import { useStore } from '@/context/StoreContext';
 
 const NAV_LINKS = [
@@ -60,22 +60,8 @@ export function Header() {
               <Menu className="w-6 h-6" />
             </button>
 
-            <Link href="/" className="flex items-center gap-2.5 shrink-0">
-              <div className="w-10 h-10 rounded-xl bg-linen border border-sand flex items-center justify-center overflow-hidden">
-                <img
-                  src={assetPath('/logo.png')}
-                  alt="Дом да Лён"
-                  className="w-9 h-9 object-contain"
-                />
-              </div>
-              <div className="leading-tight">
-                <span className="font-serif text-xl sm:text-2xl font-semibold text-ink tracking-tight block">
-                  {SITE_CONFIG.brandName}
-                </span>
-                <span className="text-[11px] text-muted tracking-wider uppercase hidden sm:block">
-                  Кострома · натуральный лён
-                </span>
-              </div>
+            <Link href="/" className="flex items-center shrink-0 py-1">
+              <BrandLogo size="header" />
             </Link>
           </div>
 
