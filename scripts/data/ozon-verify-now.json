@@ -1,0 +1,966 @@
+{
+  "at": "2026-07-03T21:37:25.629Z",
+  "statsAll": {
+    "ok": 63,
+    "warn": 12,
+    "broken": 20
+  },
+  "statsSelling": {
+    "total": 85,
+    "ok": 60,
+    "warn": 12,
+    "broken": 13
+  },
+  "rows": [
+    {
+      "offerId": "Л-2-АкКр/у",
+      "target": 7470,
+      "live": 83,
+      "diff": -7387,
+      "abs": 7387,
+      "status": "broken",
+      "ozonStatus": "Не продается",
+      "selling": false
+    },
+    {
+      "offerId": "Л-20-Яс/у",
+      "target": 7155,
+      "live": 159,
+      "diff": -6996,
+      "abs": 6996,
+      "status": "broken",
+      "ozonStatus": "Не продается",
+      "selling": false
+    },
+    {
+      "offerId": "Л-15-Фн/у",
+      "target": 6992,
+      "live": 76,
+      "diff": -6916,
+      "abs": 6916,
+      "status": "broken",
+      "ozonStatus": "Не продается",
+      "selling": false
+    },
+    {
+      "offerId": "Л-20-С/У1",
+      "target": 6996,
+      "live": 80,
+      "diff": -6916,
+      "abs": 6916,
+      "status": "broken",
+      "ozonStatus": "Не продается",
+      "selling": false
+    },
+    {
+      "offerId": "Л-2-Л/У2",
+      "target": 6035,
+      "live": 142,
+      "diff": -5893,
+      "abs": 5893,
+      "status": "broken",
+      "ozonStatus": "Не продается",
+      "selling": false
+    },
+    {
+      "offerId": "Л-15-Ав/у",
+      "target": 5632,
+      "live": 64,
+      "diff": -5568,
+      "abs": 5568,
+      "status": "broken",
+      "ozonStatus": "Не продается",
+      "selling": false
+    },
+    {
+      "offerId": "Л-2-Лб/у",
+      "target": 7304,
+      "live": 5976,
+      "diff": -1328,
+      "abs": 1328,
+      "status": "broken",
+      "ozonStatus": "Готов к продаже",
+      "selling": true
+    },
+    {
+      "offerId": "Л-20-Лб/у",
+      "target": 7134,
+      "live": 5829,
+      "diff": -1305,
+      "abs": 1305,
+      "status": "broken",
+      "ozonStatus": "Готов к продаже",
+      "selling": true
+    },
+    {
+      "offerId": "Л-22-Вс/У",
+      "target": 7310,
+      "live": 8342,
+      "diff": 1032,
+      "abs": 1032,
+      "status": "broken",
+      "ozonStatus": "Готов к продаже",
+      "selling": true
+    },
+    {
+      "offerId": "В-22-Фн/у",
+      "target": 10692,
+      "live": 11523,
+      "diff": 831,
+      "abs": 831,
+      "status": "broken",
+      "ozonStatus": "Готов к продаже",
+      "selling": true
+    },
+    {
+      "offerId": "В-20-Л/у",
+      "target": 8280,
+      "live": 8924,
+      "diff": 644,
+      "abs": 644,
+      "status": "broken",
+      "ozonStatus": "Готов к продаже",
+      "selling": true
+    },
+    {
+      "offerId": "Л-22-Ит/у",
+      "target": 7740,
+      "live": 8342,
+      "diff": 602,
+      "abs": 602,
+      "status": "broken",
+      "ozonStatus": "Готов к продаже",
+      "selling": true
+    },
+    {
+      "offerId": "Л-20-Фр/у",
+      "target": 7155,
+      "live": 7712,
+      "diff": 557,
+      "abs": 557,
+      "status": "broken",
+      "ozonStatus": "Готов к продаже",
+      "selling": true
+    },
+    {
+      "offerId": "В-15-Л/у",
+      "target": 6831,
+      "live": 7363,
+      "diff": 532,
+      "abs": 532,
+      "status": "broken",
+      "ozonStatus": "Продается",
+      "selling": true
+    },
+    {
+      "offerId": "В-15-Да/у",
+      "target": 6831,
+      "live": 7363,
+      "diff": 532,
+      "abs": 532,
+      "status": "broken",
+      "ozonStatus": "Готов к продаже",
+      "selling": true
+    },
+    {
+      "offerId": "Л-2-Вс/у1",
+      "target": 6390,
+      "live": 6887,
+      "diff": 497,
+      "abs": 497,
+      "status": "broken",
+      "ozonStatus": "Готов к продаже",
+      "selling": true
+    },
+    {
+      "offerId": "Л-2-ДА2/У1",
+      "target": 6390,
+      "live": 6887,
+      "diff": 497,
+      "abs": 497,
+      "status": "broken",
+      "ozonStatus": "Продается",
+      "selling": true
+    },
+    {
+      "offerId": "Л-2-С/У1",
+      "target": 6390,
+      "live": 6887,
+      "diff": 497,
+      "abs": 497,
+      "status": "broken",
+      "ozonStatus": "Продается",
+      "selling": true
+    },
+    {
+      "offerId": "Л-15-С/У1",
+      "target": 5760,
+      "live": 6208,
+      "diff": 448,
+      "abs": 448,
+      "status": "broken",
+      "ozonStatus": "Не продается",
+      "selling": false
+    },
+    {
+      "offerId": "Л-15-ФР/У1",
+      "target": 5760,
+      "live": 6208,
+      "diff": 448,
+      "abs": 448,
+      "status": "broken",
+      "ozonStatus": "Готов к продаже",
+      "selling": true
+    },
+    {
+      "offerId": "В-2-Фн/у",
+      "target": 9124,
+      "live": 9225,
+      "diff": 101,
+      "abs": 101,
+      "status": "warn",
+      "ozonStatus": "Готов к продаже",
+      "selling": true
+    },
+    {
+      "offerId": "В-15-Фн/у",
+      "target": 8132,
+      "live": 8039,
+      "diff": -93,
+      "abs": 93,
+      "status": "warn",
+      "ozonStatus": "Продается",
+      "selling": true
+    },
+    {
+      "offerId": "Л-20-Пт/у",
+      "target": 6960,
+      "live": 7047,
+      "diff": 87,
+      "abs": 87,
+      "status": "warn",
+      "ozonStatus": "Готов к продаже",
+      "selling": true
+    },
+    {
+      "offerId": "Л-22-Ав/у",
+      "target": 7568,
+      "live": 7654,
+      "diff": 86,
+      "abs": 86,
+      "status": "warn",
+      "ozonStatus": "Готов к продаже",
+      "selling": true
+    },
+    {
+      "offerId": "Л-2-Одн/у",
+      "target": 6557,
+      "live": 6640,
+      "diff": 83,
+      "abs": 83,
+      "status": "warn",
+      "ozonStatus": "Продается",
+      "selling": true
+    },
+    {
+      "offerId": "В-2-Оп/у",
+      "target": 7380,
+      "live": 7462,
+      "diff": 82,
+      "abs": 82,
+      "status": "warn",
+      "ozonStatus": "Готов к продаже",
+      "selling": true
+    },
+    {
+      "offerId": "Л-20-ДА/У1",
+      "target": 7076,
+      "live": 6996,
+      "diff": -80,
+      "abs": 80,
+      "status": "warn",
+      "ozonStatus": "Готов к продаже",
+      "selling": true
+    },
+    {
+      "offerId": "Л-20-Л/у",
+      "target": 7155,
+      "live": 7235,
+      "diff": 80,
+      "abs": 80,
+      "status": "warn",
+      "ozonStatus": "Готов к продаже",
+      "selling": true
+    },
+    {
+      "offerId": "Л-15-Одн/У1",
+      "target": 6840,
+      "live": 6916,
+      "diff": 76,
+      "abs": 76,
+      "status": "warn",
+      "ozonStatus": "Продается",
+      "selling": true
+    },
+    {
+      "offerId": "В-15-Оп/у",
+      "target": 6831,
+      "live": 6907,
+      "diff": 76,
+      "abs": 76,
+      "status": "warn",
+      "ozonStatus": "Продается",
+      "selling": true
+    },
+    {
+      "offerId": "Л-2-ДА/У1",
+      "target": 6390,
+      "live": 6461,
+      "diff": 71,
+      "abs": 71,
+      "status": "warn",
+      "ozonStatus": "Готов к продаже",
+      "selling": true
+    },
+    {
+      "offerId": "Л-15-Вс/у",
+      "target": 5760,
+      "live": 5824,
+      "diff": 64,
+      "abs": 64,
+      "status": "warn",
+      "ozonStatus": "Готов к продаже",
+      "selling": true
+    },
+    {
+      "offerId": "Л-2-У/у",
+      "target": 7470,
+      "live": 7470,
+      "diff": 0,
+      "abs": 0,
+      "status": "ok",
+      "ozonStatus": "Продается",
+      "selling": true
+    },
+    {
+      "offerId": "Л-2-ИТ/у",
+      "target": 6390,
+      "live": 6390,
+      "diff": 0,
+      "abs": 0,
+      "status": "ok",
+      "ozonStatus": "Продается",
+      "selling": true
+    },
+    {
+      "offerId": "Л-22-Лб/у",
+      "target": 8910,
+      "live": 8910,
+      "diff": 0,
+      "abs": 0,
+      "status": "ok",
+      "ozonStatus": "Готов к продаже",
+      "selling": true
+    },
+    {
+      "offerId": "Л-22-Л/у",
+      "target": 7568,
+      "live": 7568,
+      "diff": 0,
+      "abs": 0,
+      "status": "ok",
+      "ozonStatus": "Готов к продаже",
+      "selling": true
+    },
+    {
+      "offerId": "Л-15-ДА/у1",
+      "target": 5952,
+      "live": 5952,
+      "diff": 0,
+      "abs": 0,
+      "status": "ok",
+      "ozonStatus": "Не продается",
+      "selling": false
+    },
+    {
+      "offerId": "Л-15-ДА/у2",
+      "target": 5760,
+      "live": 5760,
+      "diff": 0,
+      "abs": 0,
+      "status": "ok",
+      "ozonStatus": "Готов к продаже",
+      "selling": true
+    },
+    {
+      "offerId": "Л-15-АкБ/у1",
+      "target": 6688,
+      "live": 6688,
+      "diff": 0,
+      "abs": 0,
+      "status": "ok",
+      "ozonStatus": "Не продается",
+      "selling": false
+    },
+    {
+      "offerId": "Л-15-АкБ/у2",
+      "target": 6840,
+      "live": 6840,
+      "diff": 0,
+      "abs": 0,
+      "status": "ok",
+      "ozonStatus": "Готов к продаже",
+      "selling": true
+    },
+    {
+      "offerId": "Л-15-Н/у",
+      "target": 5760,
+      "live": 5760,
+      "diff": 0,
+      "abs": 0,
+      "status": "ok",
+      "ozonStatus": "Готов к продаже",
+      "selling": true
+    },
+    {
+      "offerId": "Л-2-Фн/у1",
+      "target": 7470,
+      "live": 7470,
+      "diff": 0,
+      "abs": 0,
+      "status": "ok",
+      "ozonStatus": "Готов к продаже",
+      "selling": true
+    },
+    {
+      "offerId": "Л-15-АкБ/у3",
+      "target": 6840,
+      "live": 6840,
+      "diff": 0,
+      "abs": 0,
+      "status": "ok",
+      "ozonStatus": "Готов к продаже",
+      "selling": true
+    },
+    {
+      "offerId": "Л-15-ДА2/У1",
+      "target": 5760,
+      "live": 5760,
+      "diff": 0,
+      "abs": 0,
+      "status": "ok",
+      "ozonStatus": "Не продается",
+      "selling": false
+    },
+    {
+      "offerId": "Л-15-Н/У2",
+      "target": 5888,
+      "live": 5888,
+      "diff": 0,
+      "abs": 0,
+      "status": "ok",
+      "ozonStatus": "Готов к продаже",
+      "selling": true
+    },
+    {
+      "offerId": "Л-2-АкБ/У1",
+      "target": 7304,
+      "live": 7304,
+      "diff": 0,
+      "abs": 0,
+      "status": "ok",
+      "ozonStatus": "Готов к продаже",
+      "selling": true
+    },
+    {
+      "offerId": "Л-2-ДА2/У2",
+      "target": 6390,
+      "live": 6390,
+      "diff": 0,
+      "abs": 0,
+      "status": "ok",
+      "ozonStatus": "Готов к продаже",
+      "selling": true
+    },
+    {
+      "offerId": "Л-2-Л/У1",
+      "target": 5893,
+      "live": 5893,
+      "diff": 0,
+      "abs": 0,
+      "status": "ok",
+      "ozonStatus": "Продается",
+      "selling": true
+    },
+    {
+      "offerId": "Л-20-АкКР/У1",
+      "target": 6786,
+      "live": 6786,
+      "diff": 0,
+      "abs": 0,
+      "status": "ok",
+      "ozonStatus": "Готов к продаже",
+      "selling": true
+    },
+    {
+      "offerId": "Л-20-ИТ/У1",
+      "target": 6996,
+      "live": 6996,
+      "diff": 0,
+      "abs": 0,
+      "status": "ok",
+      "ozonStatus": "Продается",
+      "selling": true
+    },
+    {
+      "offerId": "Л-20-Нв/У1",
+      "target": 7394,
+      "live": 7394,
+      "diff": 0,
+      "abs": 0,
+      "status": "ok",
+      "ozonStatus": "Готов к продаже",
+      "selling": true
+    },
+    {
+      "offerId": "Л-20-Фн/У1",
+      "target": 7134,
+      "live": 7134,
+      "diff": 0,
+      "abs": 0,
+      "status": "ok",
+      "ozonStatus": "Готов к продаже",
+      "selling": true
+    },
+    {
+      "offerId": "Л-22-У/у1",
+      "target": 8910,
+      "live": 8910,
+      "diff": 0,
+      "abs": 0,
+      "status": "ok",
+      "ozonStatus": "Продается",
+      "selling": true
+    },
+    {
+      "offerId": "Л-2-Нв/у",
+      "target": 6390,
+      "live": 6390,
+      "diff": 0,
+      "abs": 0,
+      "status": "ok",
+      "ozonStatus": "Продается",
+      "selling": true
+    },
+    {
+      "offerId": "Л-22-АкБ/у",
+      "target": 8217,
+      "live": 8217,
+      "diff": 0,
+      "abs": 0,
+      "status": "ok",
+      "ozonStatus": "Готов к продаже",
+      "selling": true
+    },
+    {
+      "offerId": "Л-2-Фр/у",
+      "target": 6390,
+      "live": 6390,
+      "diff": 0,
+      "abs": 0,
+      "status": "ok",
+      "ozonStatus": "Готов к продаже",
+      "selling": true
+    },
+    {
+      "offerId": "Л-22-АкКр/у",
+      "target": 8217,
+      "live": 8217,
+      "diff": 0,
+      "abs": 0,
+      "status": "ok",
+      "ozonStatus": "Готов к продаже",
+      "selling": true
+    },
+    {
+      "offerId": "Л-22-Пт/у",
+      "target": 7920,
+      "live": 7920,
+      "diff": 0,
+      "abs": 0,
+      "status": "ok",
+      "ozonStatus": "Готов к продаже",
+      "selling": true
+    },
+    {
+      "offerId": "Л-22-Нв/у",
+      "target": 6708,
+      "live": 6708,
+      "diff": 0,
+      "abs": 0,
+      "status": "ok",
+      "ozonStatus": "Готов к продаже",
+      "selling": true
+    },
+    {
+      "offerId": "Л-20-У/у",
+      "target": 7395,
+      "live": 7395,
+      "diff": 0,
+      "abs": 0,
+      "status": "ok",
+      "ozonStatus": "Готов к продаже",
+      "selling": true
+    },
+    {
+      "offerId": "Л-22-ДА/у",
+      "target": 6450,
+      "live": 6450,
+      "diff": 0,
+      "abs": 0,
+      "status": "ok",
+      "ozonStatus": "Готов к продаже",
+      "selling": true
+    },
+    {
+      "offerId": "Л-15-Л/у",
+      "target": 5760,
+      "live": 5760,
+      "diff": 0,
+      "abs": 0,
+      "status": "ok",
+      "ozonStatus": "Готов к продаже",
+      "selling": true
+    },
+    {
+      "offerId": "Л-15-Лб/у",
+      "target": 6688,
+      "live": 6688,
+      "diff": 0,
+      "abs": 0,
+      "status": "ok",
+      "ozonStatus": "Продается",
+      "selling": true
+    },
+    {
+      "offerId": "Л-15-Ард/у",
+      "target": 5760,
+      "live": 5760,
+      "diff": 0,
+      "abs": 0,
+      "status": "ok",
+      "ozonStatus": "Продается",
+      "selling": true
+    },
+    {
+      "offerId": "Л-15-Яс/у",
+      "target": 5760,
+      "live": 5760,
+      "diff": 0,
+      "abs": 0,
+      "status": "ok",
+      "ozonStatus": "Готов к продаже",
+      "selling": true
+    },
+    {
+      "offerId": "Л-15-У/у",
+      "target": 6688,
+      "live": 6688,
+      "diff": 0,
+      "abs": 0,
+      "status": "ok",
+      "ozonStatus": "Продается",
+      "selling": true
+    },
+    {
+      "offerId": "Л-2-АрД/у",
+      "target": 6390,
+      "live": 6390,
+      "diff": 0,
+      "abs": 0,
+      "status": "ok",
+      "ozonStatus": "Готов к продаже",
+      "selling": true
+    },
+    {
+      "offerId": "Л-2-Ав/у",
+      "target": 6390,
+      "live": 6390,
+      "diff": 0,
+      "abs": 0,
+      "status": "ok",
+      "ozonStatus": "Продается",
+      "selling": true
+    },
+    {
+      "offerId": "Л-2-Яс/у",
+      "target": 6390,
+      "live": 6390,
+      "diff": 0,
+      "abs": 0,
+      "status": "ok",
+      "ozonStatus": "Продается",
+      "selling": true
+    },
+    {
+      "offerId": "Л-22-Фр/у",
+      "target": 7568,
+      "live": 7568,
+      "diff": 0,
+      "abs": 0,
+      "status": "ok",
+      "ozonStatus": "Готов к продаже",
+      "selling": true
+    },
+    {
+      "offerId": "Л-22-Кл/у",
+      "target": 6708,
+      "live": 6708,
+      "diff": 0,
+      "abs": 0,
+      "status": "ok",
+      "ozonStatus": "Готов к продаже",
+      "selling": true
+    },
+    {
+      "offerId": "Л-22-ДА2/у",
+      "target": 7310,
+      "live": 7310,
+      "diff": 0,
+      "abs": 0,
+      "status": "ok",
+      "ozonStatus": "Готов к продаже",
+      "selling": true
+    },
+    {
+      "offerId": "Л-20-Ав/у",
+      "target": 6996,
+      "live": 6996,
+      "diff": 0,
+      "abs": 0,
+      "status": "ok",
+      "ozonStatus": "Готов к продаже",
+      "selling": true
+    },
+    {
+      "offerId": "Л-15-Ит/у",
+      "target": 5760,
+      "live": 5760,
+      "diff": 0,
+      "abs": 0,
+      "status": "ok",
+      "ozonStatus": "Готов к продаже",
+      "selling": true
+    },
+    {
+      "offerId": "Л-20-Ард/у",
+      "target": 6758,
+      "live": 6758,
+      "diff": 0,
+      "abs": 0,
+      "status": "ok",
+      "ozonStatus": "Готов к продаже",
+      "selling": true
+    },
+    {
+      "offerId": "Л-20-Да2/у",
+      "target": 7155,
+      "live": 7155,
+      "diff": 0,
+      "abs": 0,
+      "status": "ok",
+      "ozonStatus": "Готов к продаже",
+      "selling": true
+    },
+    {
+      "offerId": "Л-22-Ск/у",
+      "target": 7740,
+      "live": 7740,
+      "diff": 0,
+      "abs": 0,
+      "status": "ok",
+      "ozonStatus": "Готов к продаже",
+      "selling": true
+    },
+    {
+      "offerId": "Л-15-Кл/у",
+      "target": 5760,
+      "live": 5760,
+      "diff": 0,
+      "abs": 0,
+      "status": "ok",
+      "ozonStatus": "Готов к продаже",
+      "selling": true
+    },
+    {
+      "offerId": "Л-20-Вс/у",
+      "target": 6996,
+      "live": 6996,
+      "diff": 0,
+      "abs": 0,
+      "status": "ok",
+      "ozonStatus": "Готов к продаже",
+      "selling": true
+    },
+    {
+      "offerId": "В-2-Да2/У",
+      "target": 7380,
+      "live": 7380,
+      "diff": 0,
+      "abs": 0,
+      "status": "ok",
+      "ozonStatus": "Продается",
+      "selling": true
+    },
+    {
+      "offerId": "В-2-Ит/у",
+      "target": 7380,
+      "live": 7380,
+      "diff": 0,
+      "abs": 0,
+      "status": "ok",
+      "ozonStatus": "Продается",
+      "selling": true
+    },
+    {
+      "offerId": "Л-15-Лр/у",
+      "target": 5760,
+      "live": 5760,
+      "diff": 0,
+      "abs": 0,
+      "status": "ok",
+      "ozonStatus": "Готов к продаже",
+      "selling": true
+    },
+    {
+      "offerId": "Л-2-Лр/у",
+      "target": 6390,
+      "live": 6390,
+      "diff": 0,
+      "abs": 0,
+      "status": "ok",
+      "ozonStatus": "Продается",
+      "selling": true
+    },
+    {
+      "offerId": "Л-2-Кл/у",
+      "target": 6390,
+      "live": 6390,
+      "diff": 0,
+      "abs": 0,
+      "status": "ok",
+      "ozonStatus": "Готов к продаже",
+      "selling": true
+    },
+    {
+      "offerId": "Л-15-Пт/у",
+      "target": 6840,
+      "live": 6840,
+      "diff": 0,
+      "abs": 0,
+      "status": "ok",
+      "ozonStatus": "Продается",
+      "selling": true
+    },
+    {
+      "offerId": "В-15-Да2/у",
+      "target": 6831,
+      "live": 6831,
+      "diff": 0,
+      "abs": 0,
+      "status": "ok",
+      "ozonStatus": "Готов к продаже",
+      "selling": true
+    },
+    {
+      "offerId": "В-2-Да/у",
+      "target": 7380,
+      "live": 7380,
+      "diff": 0,
+      "abs": 0,
+      "status": "ok",
+      "ozonStatus": "Продается",
+      "selling": true
+    },
+    {
+      "offerId": "Л-20-Кл/у",
+      "target": 7155,
+      "live": 7155,
+      "diff": 0,
+      "abs": 0,
+      "status": "ok",
+      "ozonStatus": "Готов к продаже",
+      "selling": true
+    },
+    {
+      "offerId": "В-2-Л/у",
+      "target": 7544,
+      "live": 7544,
+      "diff": 0,
+      "abs": 0,
+      "status": "ok",
+      "ozonStatus": "Готов к продаже",
+      "selling": true
+    },
+    {
+      "offerId": "Л-2-Пт/у",
+      "target": 7470,
+      "live": 7470,
+      "diff": 0,
+      "abs": 0,
+      "status": "ok",
+      "ozonStatus": "Продается",
+      "selling": true
+    },
+    {
+      "offerId": "В-15-Ит/у",
+      "target": 6831,
+      "live": 6831,
+      "diff": 0,
+      "abs": 0,
+      "status": "ok",
+      "ozonStatus": "Готов к продаже",
+      "selling": true
+    },
+    {
+      "offerId": "В-22-Да/у",
+      "target": 8910,
+      "live": 8910,
+      "diff": 0,
+      "abs": 0,
+      "status": "ok",
+      "ozonStatus": "Готов к продаже",
+      "selling": true
+    },
+    {
+      "offerId": "П-57-Одн/у",
+      "target": 2951,
+      "live": 2951,
+      "diff": 0,
+      "abs": 0,
+      "status": "ok",
+      "ozonStatus": "Готов к продаже",
+      "selling": true
+    },
+    {
+      "offerId": "В-20-Да2/у",
+      "target": 8280,
+      "live": 8280,
+      "diff": 0,
+      "abs": 0,
+      "status": "ok",
+      "ozonStatus": "Готов к продаже",
+      "selling": true
+    },
+    {
+      "offerId": "В-22-Да2/у",
+      "target": 8910,
+      "live": 8910,
+      "diff": 0,
+      "abs": 0,
+      "status": "ok",
+      "ozonStatus": "Готов к продаже",
+      "selling": true
+    }
+  ]
+}

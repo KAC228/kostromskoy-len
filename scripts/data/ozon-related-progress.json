@@ -1,0 +1,6 @@
+{
+  "done": {},
+  "failed": {
+    "Ав": "locator.waitFor: Timeout 20000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: /создать группу/i }).or(getByText(/создать группу/i)).first() to be visible\n    - waiting for navigation to finish...\n    - navigated to \"https://seller.ozon.ru/app/products/merge/similar\"\n"
+  }
+}

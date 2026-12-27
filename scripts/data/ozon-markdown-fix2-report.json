@@ -1,0 +1,527 @@
+{
+  "at": "2026-07-03T21:35:03.489Z",
+  "total": 65,
+  "ok": 45,
+  "results": [
+    {
+      "offerId": "Л-22-Кл/у",
+      "target": 6708,
+      "matched": 6708,
+      "discount": 21,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "Л-15-Фн/у",
+      "target": 6992,
+      "matched": 6992,
+      "discount": 7,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "Л-20-Пт/у",
+      "target": 6960,
+      "matched": 6960,
+      "discount": 19,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "Л-15-Н/у",
+      "target": 5760,
+      "matched": 5760,
+      "discount": 9,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "Л-2-Лб/у",
+      "target": 7304,
+      "matched": 7304,
+      "discount": 28,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "Л-20-Лб/у",
+      "target": 7134,
+      "matched": 7134,
+      "discount": 33,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "Л-22-АкБ/у",
+      "target": 8217,
+      "matched": 8118,
+      "discount": 17,
+      "diff": 99,
+      "ok": false
+    },
+    {
+      "offerId": "Л-2-ДА2/У2",
+      "target": 6390,
+      "matched": 6319,
+      "discount": 10,
+      "diff": 71,
+      "ok": false
+    },
+    {
+      "offerId": "Л-20-ДА/У1",
+      "target": 7076,
+      "matched": 7076,
+      "discount": 10,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "Л-2-Вс/у1",
+      "target": 6390,
+      "matched": 6390,
+      "discount": 9,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "Л-20-ИТ/У1",
+      "target": 6996,
+      "matched": 6917,
+      "discount": 12,
+      "diff": 79,
+      "ok": false
+    },
+    {
+      "offerId": "Л-15-Ав/у",
+      "target": 5632,
+      "matched": 5632,
+      "discount": 12,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "Л-2-Л/У2",
+      "target": 6035,
+      "matched": 5964,
+      "discount": 15,
+      "diff": 71,
+      "ok": false
+    },
+    {
+      "offerId": "Л-22-ДА2/у",
+      "target": 7310,
+      "matched": 7224,
+      "discount": 15,
+      "diff": 86,
+      "ok": false
+    },
+    {
+      "offerId": "Л-22-Вс/У",
+      "target": 7310,
+      "matched": 7310,
+      "discount": 14,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "Л-2-Л/У1",
+      "target": 5893,
+      "matched": 5893,
+      "discount": 16,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "В-15-Фн/у",
+      "target": 8132,
+      "matched": 8132,
+      "discount": 11,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "Л-20-С/У1",
+      "target": 6996,
+      "matched": 6996,
+      "discount": 11,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "В-22-Фн/у",
+      "target": 10692,
+      "matched": 10810,
+      "discount": 8,
+      "diff": 118,
+      "ok": false
+    },
+    {
+      "offerId": "В-22-Да/у",
+      "target": 8910,
+      "matched": 8910,
+      "discount": 9,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "Л-15-АкБ/у1",
+      "target": 6688,
+      "matched": 6688,
+      "discount": 11,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "Л-2-АкБ/У1",
+      "target": 7304,
+      "matched": 7221,
+      "discount": 12,
+      "diff": 83,
+      "ok": false
+    },
+    {
+      "offerId": "В-20-Л/у",
+      "target": 8280,
+      "matched": 8188,
+      "discount": 10,
+      "diff": 92,
+      "ok": false
+    },
+    {
+      "offerId": "Л-22-Ит/у",
+      "target": 7740,
+      "matched": 7654,
+      "discount": 10,
+      "diff": 86,
+      "ok": false
+    },
+    {
+      "offerId": "В-2-Ит/у",
+      "target": 7380,
+      "matched": 7380,
+      "discount": 9,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "В-2-Оп/у",
+      "target": 7380,
+      "matched": 7380,
+      "discount": 9,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "Л-20-Яс/у",
+      "target": 7155,
+      "matched": 7076,
+      "discount": 10,
+      "diff": 79,
+      "ok": false
+    },
+    {
+      "offerId": "Л-20-Л/у",
+      "target": 7155,
+      "matched": 7155,
+      "discount": 9,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "В-15-Да2/у",
+      "target": 6831,
+      "matched": 6831,
+      "discount": 9,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "В-15-Ит/у",
+      "target": 6831,
+      "matched": 6831,
+      "discount": 9,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "В-15-Оп/у",
+      "target": 6831,
+      "matched": 6831,
+      "discount": 9,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "Л-2-АкКр/у",
+      "target": 7470,
+      "matched": 7387,
+      "discount": 10,
+      "diff": 83,
+      "ok": false
+    },
+    {
+      "offerId": "Л-2-Пт/у",
+      "target": 7470,
+      "matched": 7470,
+      "discount": 9,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "Л-2-ДА2/У1",
+      "target": 6390,
+      "matched": 6390,
+      "discount": 9,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "Л-2-Фр/у",
+      "target": 6390,
+      "matched": 6319,
+      "discount": 10,
+      "diff": 71,
+      "ok": false
+    },
+    {
+      "offerId": "Л-2-АрД/у",
+      "target": 6390,
+      "matched": 6390,
+      "discount": 9,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "Л-20-Фр/у",
+      "target": 7155,
+      "matched": 7076,
+      "discount": 10,
+      "diff": 79,
+      "ok": false
+    },
+    {
+      "offerId": "Л-15-Пт/у",
+      "target": 6840,
+      "matched": 6840,
+      "discount": 9,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "Л-15-ДА2/У1",
+      "target": 5760,
+      "matched": 5760,
+      "discount": 10,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "Л-15-С/У1",
+      "target": 5760,
+      "matched": 5696,
+      "discount": 10,
+      "diff": 64,
+      "ok": false
+    },
+    {
+      "offerId": "Л-15-ФР/У1",
+      "target": 5760,
+      "matched": 5696,
+      "discount": 10,
+      "diff": 64,
+      "ok": false
+    },
+    {
+      "offerId": "Л-15-Ард/у",
+      "target": 5760,
+      "matched": 5696,
+      "discount": 10,
+      "diff": 64,
+      "ok": false
+    },
+    {
+      "offerId": "Л-15-Яс/у",
+      "target": 5760,
+      "matched": 5696,
+      "discount": 10,
+      "diff": 64,
+      "ok": false
+    },
+    {
+      "offerId": "Л-2-Ав/у",
+      "target": 6390,
+      "matched": 6390,
+      "discount": 9,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "Л-2-Яс/у",
+      "target": 6390,
+      "matched": 6390,
+      "discount": 9,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "Л-2-Кл/у",
+      "target": 6390,
+      "matched": 6390,
+      "discount": 10,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "Л-2-У/у",
+      "target": 7470,
+      "matched": 7470,
+      "discount": 9,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "Л-15-Одн/У1",
+      "target": 6840,
+      "matched": 6840,
+      "discount": 9,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "Л-15-ДА/у1",
+      "target": 5952,
+      "matched": 5952,
+      "discount": 6,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "В-2-Фн/у",
+      "target": 9124,
+      "matched": 9124,
+      "discount": 9,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "Л-22-Фр/у",
+      "target": 7568,
+      "matched": 7568,
+      "discount": 11,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "В-15-Л/у",
+      "target": 6831,
+      "matched": 6756,
+      "discount": 10,
+      "diff": 75,
+      "ok": false
+    },
+    {
+      "offerId": "Л-15-Ит/у",
+      "target": 5760,
+      "matched": 5760,
+      "discount": 9,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "Л-2-ИТ/у",
+      "target": 6390,
+      "matched": 6390,
+      "discount": 10,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "Л-2-С/У1",
+      "target": 6390,
+      "matched": 6319,
+      "discount": 10,
+      "diff": 71,
+      "ok": false
+    },
+    {
+      "offerId": "В-22-Да2/у",
+      "target": 8910,
+      "matched": 8910,
+      "discount": 9,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "Л-22-Ав/у",
+      "target": 7568,
+      "matched": 7568,
+      "discount": 11,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "Л-2-Фн/у1",
+      "target": 7470,
+      "matched": 7470,
+      "discount": 9,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "Л-2-Одн/у",
+      "target": 6557,
+      "matched": 6557,
+      "discount": 20,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "Л-20-Ав/у",
+      "target": 6996,
+      "matched": 6996,
+      "discount": 11,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "Л-20-Да2/у",
+      "target": 7155,
+      "matched": 7155,
+      "discount": 9,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "В-15-Да/у",
+      "target": 6831,
+      "matched": 6756,
+      "discount": 30,
+      "diff": 75,
+      "ok": false
+    },
+    {
+      "offerId": "П-57-Одн/у",
+      "target": 2951,
+      "matched": 2951,
+      "discount": 10,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "Л-15-ДА/у2",
+      "target": 5760,
+      "matched": 5760,
+      "discount": 9,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "Л-15-Вс/у",
+      "target": 5760,
+      "matched": 5760,
+      "discount": 9,
+      "diff": 0,
+      "ok": true
+    }
+  ]
+}

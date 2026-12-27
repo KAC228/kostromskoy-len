@@ -3,18 +3,32 @@ node_modules
 out
 .env*.local
 .env
+*.tsbuildinfo
+next-env.d.ts
 
-# Экспорт VK Market (содержит актуальные цены)
+# Сырые и тяжёлые медиафайлы (в git едут только оптимизированные public/catalog-img/, public/store/, public/logo.png, public/videos/)
+public/photos/
+public/print/
+public/products/
+public/parallax-bg.webp
+public/parallax-front.webp
+Магазин/
+tmp-screenshots/
+
+# Таблицы, выгрузки и служебные данные
+*.xlsx
+orders-*.csv
+orders-*.json
 scripts/data/vk-market-export.json
 scripts/data/vk-updates.json
 scripts/data/vk-related-recommendations.json
 scripts/data/vk-related-progress.json
 scripts/data/vk-browser-profile/
+scripts/data/ozon-browser-profile/
 scripts/data/.vk-pkce.json
 scripts/data/wb-orders-watch-state.json
 scripts/data/ozon-orders-watch-state.json
-*.tsbuildinfo
-next-env.d.ts
+scripts/data/wb-reports-2026.json
 
-# Клон внешнего репозитория (перекачать командой из docs/DESIGN_RESOURCES.md)
+# Клон внешнего репозитория
 vendor/awesome-claude-design/

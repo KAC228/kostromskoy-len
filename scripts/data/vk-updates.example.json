@@ -1,0 +1,14 @@
+{
+  "_comment": "Скопируйте в vk-updates.json и заполните. item_id берите из npm run vk:export",
+  "updates": [
+    {
+      "item_id": 0,
+      "price": 4000
+    },
+    {
+      "sku": "В-15-Одн",
+      "price": 4200,
+      "old_price": 4500
+    }
+  ]
+}

@@ -1,0 +1,861 @@
+{
+  "at": "2026-07-03T21:02:32.166Z",
+  "apply": true,
+  "results": [
+    {
+      "offerId": "Л-2-Лб/у",
+      "productId": 1074207533,
+      "targetPrice": 7304,
+      "matchedPrice": 7304,
+      "discount": 11,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "Л-2-У/у",
+      "productId": 1074210515,
+      "targetPrice": 7470,
+      "matchedPrice": 7387,
+      "discount": 10,
+      "diff": 83,
+      "ok": false
+    },
+    {
+      "offerId": "Л-2-ИТ/у",
+      "productId": 1074212634,
+      "targetPrice": 6390,
+      "matchedPrice": 6390,
+      "discount": 9,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "Л-20-Лб/у",
+      "productId": 1190253351,
+      "targetPrice": 7134,
+      "matchedPrice": 7134,
+      "discount": 17,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "Л-22-Лб/у",
+      "productId": 1190253453,
+      "targetPrice": 8910,
+      "matchedPrice": 8910,
+      "discount": 9,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "Л-22-Л/у",
+      "productId": 1190274404,
+      "targetPrice": 7568,
+      "matchedPrice": 7482,
+      "discount": 12,
+      "diff": 86,
+      "ok": false
+    },
+    {
+      "offerId": "В-20-Л/у",
+      "productId": 1225143343,
+      "targetPrice": 8280,
+      "matchedPrice": 8188,
+      "discount": 10,
+      "diff": 92,
+      "ok": false
+    },
+    {
+      "offerId": "Л-15-ДА/у1",
+      "productId": 1225147098,
+      "targetPrice": 5952,
+      "matchedPrice": 5888,
+      "discount": 7,
+      "diff": 64,
+      "ok": false
+    },
+    {
+      "offerId": "Л-15-ДА/у2",
+      "productId": 1225147444,
+      "targetPrice": 5760,
+      "matchedPrice": 5760,
+      "discount": 9,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "Л-15-АкБ/у1",
+      "productId": 1242405157,
+      "targetPrice": 6688,
+      "matchedPrice": 6612,
+      "discount": 12,
+      "diff": 76,
+      "ok": false
+    },
+    {
+      "offerId": "Л-15-АкБ/у2",
+      "productId": 1242405180,
+      "targetPrice": 6840,
+      "matchedPrice": 6764,
+      "discount": 10,
+      "diff": 76,
+      "ok": false
+    },
+    {
+      "offerId": "Л-15-Н/у",
+      "productId": 1242406085,
+      "targetPrice": 5760,
+      "matchedPrice": 5760,
+      "discount": 9,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "Л-15-Фн/у",
+      "productId": 1242406135,
+      "targetPrice": 6992,
+      "matchedPrice": 6992,
+      "discount": 7,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "Л-2-Вс/у1",
+      "productId": 1270154111,
+      "targetPrice": 6390,
+      "matchedPrice": 6390,
+      "discount": 9,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "Л-2-Фн/у1",
+      "productId": 1270156395,
+      "targetPrice": 7470,
+      "matchedPrice": 7387,
+      "discount": 10,
+      "diff": 83,
+      "ok": false
+    },
+    {
+      "offerId": "Л-15-АкБ/у3",
+      "productId": 1271584966,
+      "targetPrice": 6840,
+      "matchedPrice": 6764,
+      "discount": 10,
+      "diff": 76,
+      "ok": false
+    },
+    {
+      "offerId": "Л-15-Одн/У1",
+      "productId": 1272029402,
+      "targetPrice": 6840,
+      "matchedPrice": 6840,
+      "discount": 9,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "Л-15-ДА2/У1",
+      "productId": 1272072243,
+      "targetPrice": 5760,
+      "matchedPrice": 5696,
+      "discount": 10,
+      "diff": 64,
+      "ok": false
+    },
+    {
+      "offerId": "Л-15-Н/У2",
+      "productId": 1272082459,
+      "targetPrice": 5888,
+      "matchedPrice": 5824,
+      "discount": 8,
+      "diff": 64,
+      "ok": false
+    },
+    {
+      "offerId": "Л-15-С/У1",
+      "productId": 1272085315,
+      "targetPrice": 5760,
+      "matchedPrice": 5760,
+      "discount": 9,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "Л-15-ФР/У1",
+      "productId": 1272088517,
+      "targetPrice": 5760,
+      "matchedPrice": 5696,
+      "discount": 10,
+      "diff": 64,
+      "ok": false
+    },
+    {
+      "offerId": "Л-2-АкБ/У1",
+      "productId": 1272103051,
+      "targetPrice": 7304,
+      "matchedPrice": 7221,
+      "discount": 12,
+      "diff": 83,
+      "ok": false
+    },
+    {
+      "offerId": "Л-2-ДА2/У1",
+      "productId": 1272126118,
+      "targetPrice": 6390,
+      "matchedPrice": 6319,
+      "discount": 10,
+      "diff": 71,
+      "ok": false
+    },
+    {
+      "offerId": "Л-2-ДА2/У2",
+      "productId": 1272131397,
+      "targetPrice": 6390,
+      "matchedPrice": 6390,
+      "discount": 9,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "Л-2-ДА/У1",
+      "productId": 1272135096,
+      "targetPrice": 6390,
+      "matchedPrice": 6319,
+      "discount": 10,
+      "diff": 71,
+      "ok": false
+    },
+    {
+      "offerId": "Л-2-Л/У1",
+      "productId": 1272143061,
+      "targetPrice": 5893,
+      "matchedPrice": 5893,
+      "discount": 16,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "Л-2-Л/У2",
+      "productId": 1272144428,
+      "targetPrice": 6035,
+      "matchedPrice": 6035,
+      "discount": 14,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "Л-2-С/У1",
+      "productId": 1272145964,
+      "targetPrice": 6390,
+      "matchedPrice": 6319,
+      "discount": 10,
+      "diff": 71,
+      "ok": false
+    },
+    {
+      "offerId": "Л-20-АкКР/У1",
+      "productId": 1272159186,
+      "targetPrice": 6786,
+      "matchedPrice": 6699,
+      "discount": 22,
+      "diff": 87,
+      "ok": false
+    },
+    {
+      "offerId": "Л-20-ДА/У1",
+      "productId": 1272166160,
+      "targetPrice": 7076,
+      "matchedPrice": 7076,
+      "discount": 10,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "Л-20-ИТ/У1",
+      "productId": 1272171813,
+      "targetPrice": 6996,
+      "matchedPrice": 6996,
+      "discount": 12,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "Л-20-Нв/У1",
+      "productId": 1272175267,
+      "targetPrice": 7394,
+      "matchedPrice": 7394,
+      "discount": 6,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "Л-20-С/У1",
+      "productId": 1272176282,
+      "targetPrice": 6996,
+      "matchedPrice": 7076,
+      "discount": 10,
+      "diff": 80,
+      "ok": false
+    },
+    {
+      "offerId": "Л-20-Фн/У1",
+      "productId": 1272177182,
+      "targetPrice": 7134,
+      "matchedPrice": 7134,
+      "discount": 14,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "Л-15-Вс/у",
+      "productId": 1296546557,
+      "targetPrice": 5760,
+      "matchedPrice": 5760,
+      "discount": 9,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "Л-22-У/у1",
+      "productId": 1296564360,
+      "targetPrice": 8910,
+      "matchedPrice": 8910,
+      "discount": 9,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "Л-2-Нв/у",
+      "productId": 1313628434,
+      "targetPrice": 6390,
+      "matchedPrice": 6390,
+      "discount": 9,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "Л-22-АкБ/у",
+      "productId": 1409855104,
+      "targetPrice": 8217,
+      "matchedPrice": 8118,
+      "discount": 17,
+      "diff": 99,
+      "ok": false
+    },
+    {
+      "offerId": "Л-2-Фр/у",
+      "productId": 1409864767,
+      "targetPrice": 6390,
+      "matchedPrice": 6319,
+      "discount": 10,
+      "diff": 71,
+      "ok": false
+    },
+    {
+      "offerId": "Л-22-АкКр/у",
+      "productId": 1527335148,
+      "targetPrice": 8217,
+      "matchedPrice": 8217,
+      "discount": 16,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "Л-22-Пт/у",
+      "productId": 1527335231,
+      "targetPrice": 7920,
+      "matchedPrice": 7920,
+      "discount": 20,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "Л-22-Нв/у",
+      "productId": 1527335437,
+      "targetPrice": 6708,
+      "matchedPrice": 6708,
+      "discount": 19,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "Л-20-У/у",
+      "productId": 1549130578,
+      "targetPrice": 7395,
+      "matchedPrice": 7395,
+      "discount": 14,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "Л-22-ДА/у",
+      "productId": 1549144545,
+      "targetPrice": 6450,
+      "matchedPrice": 6450,
+      "discount": 24,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "Л-15-Л/у",
+      "productId": 1552514329,
+      "targetPrice": 5760,
+      "matchedPrice": 5760,
+      "discount": 10,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "Л-15-Лб/у",
+      "productId": 1552515896,
+      "targetPrice": 6688,
+      "matchedPrice": 6688,
+      "discount": 9,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "Л-15-Ард/у",
+      "productId": 1552518092,
+      "targetPrice": 5760,
+      "matchedPrice": 5696,
+      "discount": 10,
+      "diff": 64,
+      "ok": false
+    },
+    {
+      "offerId": "Л-15-Яс/у",
+      "productId": 1552520806,
+      "targetPrice": 5760,
+      "matchedPrice": 5696,
+      "discount": 8,
+      "diff": 64,
+      "ok": false
+    },
+    {
+      "offerId": "Л-15-У/у",
+      "productId": 1552521993,
+      "targetPrice": 6688,
+      "matchedPrice": 6688,
+      "discount": 11,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "Л-2-АрД/у",
+      "productId": 1552527703,
+      "targetPrice": 6390,
+      "matchedPrice": 6319,
+      "discount": 10,
+      "diff": 71,
+      "ok": false
+    },
+    {
+      "offerId": "Л-2-Ав/у",
+      "productId": 1552529900,
+      "targetPrice": 6390,
+      "matchedPrice": 6461,
+      "discount": 8,
+      "diff": 71,
+      "ok": false
+    },
+    {
+      "offerId": "Л-2-АкКр/у",
+      "productId": 1552531842,
+      "targetPrice": 7470,
+      "matchedPrice": 7387,
+      "discount": 10,
+      "diff": 83,
+      "ok": false
+    },
+    {
+      "offerId": "Л-2-Яс/у",
+      "productId": 1552534668,
+      "targetPrice": 6390,
+      "matchedPrice": 6461,
+      "discount": 8,
+      "diff": 71,
+      "ok": false
+    },
+    {
+      "offerId": "Л-22-Фр/у",
+      "productId": 1552569943,
+      "targetPrice": 7568,
+      "matchedPrice": 7568,
+      "discount": 11,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "Л-22-Кл/у",
+      "productId": 1552575522,
+      "targetPrice": 6708,
+      "matchedPrice": 6622,
+      "discount": 22,
+      "diff": 86,
+      "ok": false
+    },
+    {
+      "offerId": "Л-22-ДА2/у",
+      "productId": 1552584780,
+      "targetPrice": 7310,
+      "matchedPrice": 7224,
+      "discount": 15,
+      "diff": 86,
+      "ok": false
+    },
+    {
+      "offerId": "Л-20-Ав/у",
+      "productId": 1654060316,
+      "targetPrice": 6996,
+      "matchedPrice": 6996,
+      "discount": 9,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "Л-15-Ав/у",
+      "productId": 1849195485,
+      "targetPrice": 5632,
+      "matchedPrice": 5632,
+      "discount": 29,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "Л-22-Ав/у",
+      "productId": 1878924447,
+      "targetPrice": 7568,
+      "matchedPrice": 7568,
+      "discount": 10,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "Л-15-Ит/у",
+      "productId": 1885656429,
+      "targetPrice": 5760,
+      "matchedPrice": 5760,
+      "discount": 7,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "Л-2-Одн/у",
+      "productId": 1907778889,
+      "targetPrice": 6557,
+      "matchedPrice": 6557,
+      "discount": 20,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "Л-20-Ард/у",
+      "productId": 1999336289,
+      "targetPrice": 6758,
+      "matchedPrice": 6758,
+      "discount": 14,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "Л-22-Вс/У",
+      "productId": 2081170676,
+      "targetPrice": 7310,
+      "matchedPrice": 7224,
+      "discount": 15,
+      "diff": 86,
+      "ok": false
+    },
+    {
+      "offerId": "Л-20-Да2/у",
+      "productId": 2089887094,
+      "targetPrice": 7155,
+      "matchedPrice": 7155,
+      "discount": 9,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "Л-22-Ск/у",
+      "productId": 2196912675,
+      "targetPrice": 7740,
+      "matchedPrice": 7740,
+      "discount": 9,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "Л-15-Кл/у",
+      "productId": 2271120744,
+      "targetPrice": 5760,
+      "matchedPrice": 5760,
+      "discount": 8,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "Л-20-Вс/у",
+      "productId": 2551374631,
+      "targetPrice": 6996,
+      "matchedPrice": 6996,
+      "discount": 9,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "В-15-Фн/у",
+      "productId": 2551377750,
+      "targetPrice": 8132,
+      "matchedPrice": 8224,
+      "discount": 10,
+      "diff": 92,
+      "ok": false
+    },
+    {
+      "offerId": "В-2-Да2/У",
+      "productId": 2551381276,
+      "targetPrice": 7380,
+      "matchedPrice": 7380,
+      "discount": 6,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "В-2-Ит/у",
+      "productId": 2621123620,
+      "targetPrice": 7380,
+      "matchedPrice": 7298,
+      "discount": 10,
+      "diff": 82,
+      "ok": false
+    },
+    {
+      "offerId": "Л-15-Лр/у",
+      "productId": 2674204947,
+      "targetPrice": 5760,
+      "matchedPrice": 5760,
+      "discount": 7,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "Л-2-Лр/у",
+      "productId": 2674232034,
+      "targetPrice": 6390,
+      "matchedPrice": 6390,
+      "discount": 9,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "Л-20-Яс/у",
+      "productId": 2674238138,
+      "targetPrice": 7155,
+      "matchedPrice": 7076,
+      "discount": 10,
+      "diff": 79,
+      "ok": false
+    },
+    {
+      "offerId": "Л-20-Л/у",
+      "productId": 2674239578,
+      "targetPrice": 7155,
+      "matchedPrice": 7076,
+      "discount": 9,
+      "diff": 79,
+      "ok": false
+    },
+    {
+      "offerId": "Л-2-Кл/у",
+      "productId": 2674244289,
+      "targetPrice": 6390,
+      "matchedPrice": 6319,
+      "discount": 10,
+      "diff": 71,
+      "ok": false
+    },
+    {
+      "offerId": "Л-15-Пт/у",
+      "productId": 2680715587,
+      "targetPrice": 6840,
+      "matchedPrice": 6916,
+      "discount": 4,
+      "diff": 76,
+      "ok": false
+    },
+    {
+      "offerId": "В-15-Л/у",
+      "productId": 2779753930,
+      "targetPrice": 6831,
+      "matchedPrice": 6831,
+      "discount": 9,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "В-15-Да2/у",
+      "productId": 2779755941,
+      "targetPrice": 6831,
+      "matchedPrice": 6756,
+      "discount": 8,
+      "diff": 75,
+      "ok": false
+    },
+    {
+      "offerId": "В-2-Да/у",
+      "productId": 2835098762,
+      "targetPrice": 7380,
+      "matchedPrice": 7380,
+      "discount": 9,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "В-2-Фн/у",
+      "productId": 2835101858,
+      "targetPrice": 9124,
+      "matchedPrice": 9124,
+      "discount": 7,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "Л-20-Кл/у",
+      "productId": 2922874867,
+      "targetPrice": 7155,
+      "matchedPrice": 7155,
+      "discount": 9,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "Л-20-Пт/у",
+      "productId": 2922874893,
+      "targetPrice": 6960,
+      "matchedPrice": 6873,
+      "discount": 20,
+      "diff": 87,
+      "ok": false
+    },
+    {
+      "offerId": "В-15-Да/у",
+      "productId": 2929372823,
+      "targetPrice": 6831,
+      "matchedPrice": 6831,
+      "discount": 9,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "В-2-Л/у",
+      "productId": 2929379854,
+      "targetPrice": 7544,
+      "matchedPrice": 7544,
+      "discount": 7,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "В-2-Оп/у",
+      "productId": 2929383832,
+      "targetPrice": 7380,
+      "matchedPrice": 7298,
+      "discount": 9,
+      "diff": 82,
+      "ok": false
+    },
+    {
+      "offerId": "Л-22-Ит/у",
+      "productId": 2954368142,
+      "targetPrice": 7740,
+      "matchedPrice": 7654,
+      "discount": 7,
+      "diff": 86,
+      "ok": false
+    },
+    {
+      "offerId": "Л-2-Пт/у",
+      "productId": 2954372119,
+      "targetPrice": 7470,
+      "matchedPrice": 7553,
+      "discount": 4,
+      "diff": 83,
+      "ok": false
+    },
+    {
+      "offerId": "В-15-Ит/у",
+      "productId": 3002108539,
+      "targetPrice": 6831,
+      "matchedPrice": 6756,
+      "discount": 10,
+      "diff": 75,
+      "ok": false
+    },
+    {
+      "offerId": "В-22-Да/у",
+      "productId": 3002109492,
+      "targetPrice": 8910,
+      "matchedPrice": 8811,
+      "discount": 10,
+      "diff": 99,
+      "ok": false
+    },
+    {
+      "offerId": "П-57-Одн/у",
+      "productId": 3071808495,
+      "targetPrice": 2951,
+      "matchedPrice": 2983,
+      "discount": 8,
+      "diff": 32,
+      "ok": true
+    },
+    {
+      "offerId": "В-15-Оп/у",
+      "productId": 3077940063,
+      "targetPrice": 6831,
+      "matchedPrice": 6756,
+      "discount": 10,
+      "diff": 75,
+      "ok": false
+    },
+    {
+      "offerId": "В-20-Да2/у",
+      "productId": 3091448252,
+      "targetPrice": 8280,
+      "matchedPrice": 8280,
+      "discount": 9,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "В-22-Фн/у",
+      "productId": 3091452031,
+      "targetPrice": 10692,
+      "matchedPrice": 10810,
+      "discount": 8,
+      "diff": 118,
+      "ok": false
+    },
+    {
+      "offerId": "В-22-Да2/у",
+      "productId": 3117497281,
+      "targetPrice": 8910,
+      "matchedPrice": 8910,
+      "discount": 9,
+      "diff": 0,
+      "ok": true
+    },
+    {
+      "offerId": "Л-20-Фр/у",
+      "productId": 3637721611,
+      "targetPrice": 7155,
+      "matchedPrice": 7235,
+      "discount": 8,
+      "diff": 80,
+      "ok": false
+    }
+  ]
+}

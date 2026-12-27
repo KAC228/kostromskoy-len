@@ -1,0 +1,197 @@
+{
+  "checked_at": "2026-08-10T09:47:05.155Z",
+  "ok": 10,
+  "warn": 2,
+  "fail": 0,
+  "foodBad": 0,
+  "items": [
+    {
+      "item_id": 13074298,
+      "name": "Одеяло льняное \"Морис\"",
+      "type": "odeyalo",
+      "expected_count": 10,
+      "vk_count": 1,
+      "vk_names": [
+        "Простыни и наволочки \"Незабудка\""
+      ],
+      "matched_expected": 5,
+      "food_has_textile": false,
+      "ok": true
+    },
+    {
+      "item_id": 13002724,
+      "name": "Плед хлопковый \"Дрёма\"",
+      "type": "pled",
+      "expected_count": 9,
+      "vk_count": 1,
+      "vk_names": [
+        "КПБ Классика хлопок"
+      ],
+      "matched_expected": 2,
+      "food_has_textile": false,
+      "ok": true
+    },
+    {
+      "item_id": 12971786,
+      "name": "Плед Горошек",
+      "type": "pled",
+      "expected_count": 8,
+      "vk_count": 1,
+      "vk_names": [
+        "Простыни и наволочки \"Незабудка\""
+      ],
+      "matched_expected": 0,
+      "food_has_textile": false,
+      "ok": false
+    },
+    {
+      "item_id": 12812314,
+      "name": "Плед хлопковый \"Весенний мотив\"",
+      "type": "pled",
+      "expected_count": 9,
+      "vk_count": 1,
+      "vk_names": [
+        "КПБ Классика хлопок"
+      ],
+      "matched_expected": 1,
+      "food_has_textile": false,
+      "ok": true
+    },
+    {
+      "item_id": 12804619,
+      "name": "Одеяло льняное \"Барокко\"",
+      "type": "odeyalo",
+      "expected_count": 10,
+      "vk_count": 1,
+      "vk_names": [
+        "КПБ Сорренто хлопок"
+      ],
+      "matched_expected": 2,
+      "food_has_textile": false,
+      "ok": true
+    },
+    {
+      "item_id": 12555799,
+      "name": "КПБ Мелкий цветочек",
+      "type": "bedding_set",
+      "expected_count": 10,
+      "vk_count": 10,
+      "vk_names": [
+        "Простыни и наволочки \"Фиона\"",
+        "КПБ Фарфор",
+        "КПБ Терри хлопок",
+        "КПБ Тишина природы хлопок",
+        "КПБ Дивный сад хлопок",
+        "КПБ Классика хлопок",
+        "КПБ Шалфей",
+        "КПБ Фиона",
+        "КПБ Акварель бирюзовая"
+      ],
+      "matched_expected": 10,
+      "food_has_textile": false,
+      "ok": true
+    },
+    {
+      "item_id": 10906585,
+      "name": "Одеяло льняное \"Классика\"",
+      "type": "odeyalo",
+      "expected_count": 10,
+      "vk_count": 1,
+      "vk_names": [
+        "КПБ Аврора хлопок"
+      ],
+      "matched_expected": 2,
+      "food_has_textile": false,
+      "ok": true
+    },
+    {
+      "item_id": 10055619,
+      "name": "Плед хлопковый двусторонний Валенсия",
+      "type": "pled",
+      "expected_count": 8,
+      "vk_count": 7,
+      "vk_names": [
+        "Скатерть льняная с вышивкой крестиком \"Медальон\"",
+        "Декоративные наволочки новогодние с гномиками",
+        "Шторы вязаные льняные 60х250 см",
+        "Одеяло льняное \"Ар-деко\"",
+        "Плед хлопковый Кораллы бахрома",
+        "Подушка льняная 70х70 см",
+        "Полотенца Горох"
+      ],
+      "matched_expected": 8,
+      "food_has_textile": false,
+      "ok": true
+    },
+    {
+      "item_id": 9737890,
+      "name": "Пледы с бахромой",
+      "type": "pled",
+      "expected_count": 8,
+      "vk_count": 1,
+      "vk_names": [
+        "Комплект Зефирка плед и наволочки"
+      ],
+      "matched_expected": 0,
+      "food_has_textile": false,
+      "ok": false
+    },
+    {
+      "item_id": 12155694,
+      "name": "Льняные шторы в клеточку",
+      "type": "curtain",
+      "expected_count": 10,
+      "vk_count": 6,
+      "vk_names": [
+        "Плед хлопковый \"Дрёма\"",
+        "Простыни и наволочки \"Полевая ромашка\"",
+        "Шторы вязаные льняные 60х250 см",
+        "Одеяло льняное \"Ар-деко\"",
+        "КПБ Лавандовый букет",
+        "Тюль лен"
+      ],
+      "matched_expected": 10,
+      "food_has_textile": false,
+      "ok": true
+    },
+    {
+      "item_id": 11772815,
+      "name": "Фартук с кружевом",
+      "type": "apron",
+      "expected_count": 10,
+      "vk_count": 7,
+      "vk_names": [
+        "Скатерть льняная с вышивкой крестиком \"Медальон\"",
+        "Набор прихватка и рукавичка с символом 2026 года",
+        "Набор прихватка, рукавичка и полотенце с символом 2026 года",
+        "Фартуки с вышивкой новогодние",
+        "Салфетки декоративные 40 см Гномики",
+        "Фартук с рюшечками",
+        "Прихватки из микрофибры новогодние"
+      ],
+      "matched_expected": 9,
+      "food_has_textile": false,
+      "ok": true
+    },
+    {
+      "item_id": 11543698,
+      "name": "Скатерть льняная \"Традиции\"",
+      "type": "tablecloth",
+      "expected_count": 10,
+      "vk_count": 6,
+      "vk_names": [
+        "Инженер? Ждем тебя на работу!",
+        "От 450 000 ₽, официальный договор.",
+        "Скатерть льняная с вышивкой крестиком \"Медальон\"",
+        "Дорожки льняные 40х90 см с вышивкой новогодние",
+        "Салфетки лен вязаные 60 см",
+        "Салфетка вязаная лен 40 см",
+        "Фартук с аппликацией",
+        "Полотенца льняные 130х60 см \"Котенок\""
+      ],
+      "matched_expected": 9,
+      "food_has_textile": false,
+      "ok": true
+    }
+  ]
+}
