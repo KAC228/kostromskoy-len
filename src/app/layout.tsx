@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   description:
     'Семейный магазин натурального костромского льна: льняные одеяла, подушки, постельное бельё, пледы и столовый текстиль. Доставка по всей России.',
   icons: {
-    icon: assetPath('/logo.png'),
+    icon: assetPath('/favicon.png'),
   },
 };
 

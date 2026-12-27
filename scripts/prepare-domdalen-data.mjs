@@ -116,8 +116,8 @@ function extractSizes(name = '', desc = '', basePrice = 0, categorySlug = '') {
 async function optimizeImage(srcPath, destPath) {
   await sharp(srcPath)
     .rotate()
-    .resize({ width: 720, height: 900, fit: 'inside', withoutEnlargement: true })
-    .webp({ quality: 72 })
+    .resize({ width: 640, height: 800, fit: 'inside', withoutEnlargement: true })
+    .webp({ quality: 65, effort: 6, smartSubsample: true })
     .toFile(destPath);
 }
 
