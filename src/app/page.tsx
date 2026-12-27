@@ -35,7 +35,7 @@ export default function HomePage() {
   return (
     <div className="bg-milk">
       {/* 1. ОБЛОЖКА (HERO) — фирменный баннер «Дом да Лён» с кнопками вместо подписи */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-10 sm:pt-8 sm:pb-12">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-4 sm:pt-8 sm:pb-6">
         <h1 className="sr-only">
           Дом да Лён — гармония уюта. Настоящий костромской лён
         </h1>
@@ -87,40 +87,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2. ВЫГОДЫ — открытая строка на мягком светлом фоне без коробок */}
-      <section className="bg-oat border-y border-sand/70">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-0 lg:divide-x lg:divide-sand">
-            <div className="lg:pr-8">
-              <h2 className="font-serif text-lg sm:text-xl font-medium text-ink">Честный лён</h2>
-              <p className="text-xs sm:text-sm text-muted mt-1 leading-relaxed">
-                Натуральное волокно без синтетических имитаций.
-              </p>
-            </div>
-            <div className="lg:px-8">
-              <h2 className="font-serif text-lg sm:text-xl font-medium text-ink">Прямые цены</h2>
-              <p className="text-xs sm:text-sm text-muted mt-1 leading-relaxed">
-                Заказ напрямую у семейного бренда.
-              </p>
-            </div>
-            <div className="lg:px-8">
-              <h2 className="font-serif text-lg sm:text-xl font-medium text-ink">Выбор доставки</h2>
-              <p className="text-xs sm:text-sm text-muted mt-1 leading-relaxed">
-                СДЭК, Почта России и Яндекс Доставка в г. {city}.
-              </p>
-            </div>
-            <div className="lg:pl-8">
-              <h2 className="font-serif text-lg sm:text-xl font-medium text-ink">Своя упаковка</h2>
-              <p className="text-xs sm:text-sm text-muted mt-1 leading-relaxed">
-                Аккуратно собираем — сразу готово к подарку.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. КАТАЛОГ — асимметричная bento-сетка */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+      {/* 2. КАТАЛОГ — асимметричная bento-сетка */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-14 sm:pt-10 sm:pb-20">
         <div className="flex items-baseline justify-between gap-4 mb-8">
           <h2 className="font-serif text-3xl sm:text-4xl font-medium text-ink">Каталог</h2>
           <Link
