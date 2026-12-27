@@ -101,8 +101,8 @@ export default function CheckoutPage() {
               </div>
             </div>
             <img
-              src={assetPath('/cats/cat-box.webp')}
-              alt="Кот в коробке с заказом"
+              src={assetPath('/cats/cat-order.webp')}
+              alt="Кот с упакованным льняным заказом"
               className="w-24 h-auto shrink-0"
             />
           </div>

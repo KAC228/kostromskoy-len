@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { MapPin, Menu, Search, ShoppingBag, X } from 'lucide-react';
+import { MapPin, Menu, Search, X } from 'lucide-react';
 import { SITE_CONFIG } from '@/lib/site-config';
 import { BrandLogo } from '@/components/BrandLogo';
 import { useStore } from '@/context/StoreContext';
@@ -89,9 +89,45 @@ export function Header() {
             <button
               type="button"
               onClick={() => setCartOpen(true)}
-              className="relative flex items-center gap-2 py-2 px-3 sm:px-4 rounded-btn bg-linen hover:bg-oat border border-sand text-ink transition-colors"
+              className="group relative flex items-center gap-2 py-2 px-3 sm:px-4 rounded-btn bg-linen hover:bg-oat border border-sand text-ink transition-colors"
             >
-              <ShoppingBag className="w-5 h-5 text-terracotta" />
+              {/* Котик, выглядывающий из корзинки */}
+              <svg
+                viewBox="0 0 28 28"
+                aria-hidden="true"
+                className="w-6 h-6 shrink-0 overflow-visible"
+              >
+                {/* Ручка корзинки */}
+                <path
+                  d="M9.5 11.5 C9.5 7.5, 18.5 7.5, 18.5 11.5"
+                  fill="none"
+                  stroke="#9E532D"
+                  strokeWidth="1.7"
+                  strokeLinecap="round"
+                />
+                {/* Голова котика, выглядывающая из корзинки */}
+                <g className="transition-transform duration-300 group-hover:-translate-y-0.5">
+                  <path d="M8.5 11 L7.8 6.8 L11.5 9.2 Z" fill="#EC8433" stroke="#27221E" strokeWidth="1.2" strokeLinejoin="round" />
+                  <path d="M19.5 11 L20.2 6.8 L16.5 9.2 Z" fill="#EC8433" stroke="#27221E" strokeWidth="1.2" strokeLinejoin="round" />
+                  <ellipse cx="14" cy="12" rx="6" ry="4.5" fill="#EC8433" stroke="#27221E" strokeWidth="1.2" />
+                  <ellipse cx="14" cy="13.2" rx="3.2" ry="2.2" fill="#FAF1E2" />
+                  <path d="M10.8 11.4 Q11.8 10.4 12.7 11.4" fill="none" stroke="#27221E" strokeWidth="1.1" strokeLinecap="round" />
+                  <path d="M15.3 11.4 Q16.2 10.4 17.2 11.4" fill="none" stroke="#27221E" strokeWidth="1.1" strokeLinecap="round" />
+                  <circle cx="14" cy="12.7" r="0.7" fill="#27221E" />
+                </g>
+                {/* Передняя стенка корзинки */}
+                <path
+                  d="M5.5 13 L22.5 13 L20.8 23.5 C20.6 24.5, 19.8 25, 18.8 25 L9.2 25 C8.2 25, 7.4 24.5, 7.2 23.5 Z"
+                  fill="#FDFBF7"
+                  stroke="#B8653A"
+                  strokeWidth="1.6"
+                  strokeLinejoin="round"
+                />
+                {/* Плетение / улыбка корзинки и лапки на краю */}
+                <circle cx="9.8" cy="13.2" r="1.4" fill="#FAF1E2" stroke="#27221E" strokeWidth="1" />
+                <circle cx="18.2" cy="13.2" r="1.4" fill="#FAF1E2" stroke="#27221E" strokeWidth="1" />
+                <path d="M10 17.5 L18 17.5 M10.5 21 L17.5 21" stroke="#D7BFA8" strokeWidth="1.2" strokeLinecap="round" />
+              </svg>
               <span className="hidden sm:inline text-sm font-medium">Корзина</span>
               <span className="min-w-[20px] h-5 px-1.5 rounded-full bg-terracotta text-milk text-xs font-semibold flex items-center justify-center">
                 {cartCount}

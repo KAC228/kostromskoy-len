@@ -6,9 +6,9 @@ export default function NotFound() {
   return (
     <div className="max-w-3xl mx-auto px-4 py-20 text-center space-y-6">
       <img
-        src={assetPath('/cats/cat-basket.webp')}
-        alt="Рыжий кот в корзинке"
-        className="w-32 h-auto mx-auto object-contain"
+        src={assetPath('/cats/cat-404.webp')}
+        alt="Рыжий кот запутался в льняном клубке"
+        className="w-36 h-auto mx-auto object-contain"
       />
       <p className="text-xs uppercase tracking-[0.2em] text-muted">Страница 404</p>
       <h1 className="font-serif text-4xl sm:text-5xl font-medium text-ink">

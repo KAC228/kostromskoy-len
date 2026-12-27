@@ -56,8 +56,8 @@ export default function AboutPage() {
 
       <div className="rounded-card bg-oat/60 border border-sand p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-6">
         <img
-          src={assetPath('/cat-linen.webp')}
-          alt="Рыжий кот Дом да Лён на стопке льняного белья"
+          src={assetPath('/cats/cat-about.webp')}
+          alt="Рыжий кот Дом да Лён с рулоном натурального льна"
           className="w-32 sm:w-36 h-auto object-contain shrink-0"
         />
         <div className="space-y-2">

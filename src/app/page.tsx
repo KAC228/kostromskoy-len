@@ -306,17 +306,9 @@ export default function HomePage() {
               Приходите потрогать ткань вживую, сравнить оттенки, выбрать скатерть, полотенца,
               одежду или привезти домой костромской мёд и чай.
             </p>
-            <div className="p-4 rounded-btn bg-milk border border-sand flex items-center justify-between gap-4">
-              <div className="space-y-1 text-sm">
-                <p className="font-medium text-ink">{SITE_CONFIG.address}</p>
-                <p className="text-muted">{SITE_CONFIG.hours}</p>
-              </div>
-              <img
-                src={assetPath('/cats/cat-tea.webp')}
-                alt="Кот за столом с чаем и мёдом"
-                loading="lazy"
-                className="w-20 h-auto shrink-0"
-              />
+            <div className="p-4 rounded-btn bg-milk border border-sand space-y-1 text-sm">
+              <p className="font-medium text-ink">{SITE_CONFIG.address}</p>
+              <p className="text-muted">{SITE_CONFIG.hours}</p>
             </div>
             <div className="flex flex-wrap gap-3">
               <Link
