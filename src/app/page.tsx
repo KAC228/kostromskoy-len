@@ -221,7 +221,7 @@ export default function HomePage() {
                   </p>
                 </div>
                 <div>
-                  <p className="font-medium text-sm text-ink">Живая лавка</p>
+                  <p className="font-medium text-sm text-ink">Магазин в центре</p>
                   <p className="text-xs text-muted mt-1 leading-relaxed">
                     Открыты каждый день в центре Костромы.
                   </p>
@@ -274,12 +274,12 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 6. ЛАВКА В КОСТРОМЕ */}
+      {/* 6. МАГАЗИН В КОСТРОМЕ */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <div className="lg:col-span-5 space-y-5">
             <h2 className="font-serif text-3xl sm:text-4xl font-medium text-ink">
-              Лавка в Костроме
+              Магазин в Костроме
             </h2>
             <p className="text-sm sm:text-base text-muted leading-relaxed">
               Приходите потрогать ткань вживую, сравнить оттенки, выбрать скатерть, полотенца или

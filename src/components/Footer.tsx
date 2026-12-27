@@ -21,7 +21,7 @@ export function Footer() {
             <p className="text-sm text-muted leading-relaxed">
               Семейный бренд текстиля из натурального костромского льна. Собственные коллекции
               одеял, подушек и постельного белья, а также отобранные изделия для дома в нашей
-              лавке на Красных Рядах.
+              магазине на Красных Рядах.
             </p>
             <p className="text-xs text-muted/85 italic">
               Рыжий кот на логотипе — наш главный хранитель домашнего уюта и мягкого льна.
@@ -79,7 +79,7 @@ export function Footer() {
               <p className="text-ink font-medium">{SITE_CONFIG.address}</p>
               <p>{SITE_CONFIG.hours}</p>
               <p>
-                Телефон лавки:{' '}
+                Телефон магазина:{' '}
                 <a href={SITE_CONFIG.phoneHref} className="hover:text-ink underline decoration-sand">
                   {SITE_CONFIG.phone}
                 </a>
