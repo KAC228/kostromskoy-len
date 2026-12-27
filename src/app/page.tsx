@@ -7,6 +7,7 @@ import { CATEGORIES, SITE_CONFIG } from '@/lib/site-config';
 import { assetPath } from '@/lib/paths';
 import { getCategoryCounts } from '@/lib/catalog';
 import { useStore } from '@/context/StoreContext';
+import { REAL_REVIEWS, YANDEX_STATS } from '@/data/reviews';
 
 const CAT_PHRASES = [
   '100% настоящий костромской лён',
@@ -304,10 +305,15 @@ export default function HomePage() {
       {/* 7. ОТЗЫВЫ — чистая редакционная полоса */}
       <section className="bg-oat border-y border-sand/70 py-14 sm:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-baseline justify-between gap-4 mb-10">
-            <h2 className="font-serif text-3xl sm:text-4xl font-medium text-ink">
-              Оценки покупателей
-            </h2>
+          <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-10">
+            <div>
+              <h2 className="font-serif text-3xl sm:text-4xl font-medium text-ink">
+                Оценки покупателей
+              </h2>
+              <p className="text-xs sm:text-sm text-muted mt-1.5">
+                Рейтинг {YANDEX_STATS.rating} на Яндекс Картах · {YANDEX_STATS.reviewsCount} отзывов
+              </p>
+            </div>
             <Link
               href="/reviews"
               className="inline-flex items-center gap-1.5 text-sm font-medium text-terracotta hover:underline"
@@ -318,25 +324,9 @@ export default function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10">
-            {[
-              {
-                author: 'Елена М., Москва',
-                source: 'Wildberries',
-                text: 'Брала одеяло «Подснежник» и подушки. Под ним не жарко, ткань плотная и очень приятная к телу. Спасибо за аккуратную упаковку.',
-              },
-              {
-                author: 'Ольга С., Ярославль',
-                source: 'Яндекс Карты',
-                text: 'Заезжали в магазин на Красных Рядах по пути. Огромный выбор настоящего льна, помогли подобрать скатерть и полотенца в подарок.',
-              },
-              {
-                author: 'Наталья К., Екатеринбург',
-                source: 'Ozon',
-                text: 'Заказываю уже второй комплект постельного белья. После стирки лён становится ещё мягче, швы ровные, нитки не торчат.',
-              },
-            ].map((rev) => (
+            {REAL_REVIEWS.slice(0, 3).map((rev) => (
               <div
-                key={rev.author}
+                key={rev.id}
                 className="flex flex-col justify-between gap-4 pt-4 border-t border-sand"
               >
                 <div className="space-y-3">
@@ -348,7 +338,7 @@ export default function HomePage() {
                   <p className="text-sm text-ink leading-relaxed">«{rev.text}»</p>
                 </div>
                 <p className="text-xs text-muted">
-                  <span className="font-medium text-ink">{rev.author}</span> · {rev.source}
+                  <span className="font-medium text-ink">{rev.author}</span> · {rev.date} · {rev.source}
                 </p>
               </div>
             ))}
