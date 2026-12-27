@@ -4,6 +4,7 @@ import React, { useMemo, useRef, useState } from 'react';
 import * as XLSX from 'xlsx';
 import {
   BarChart3,
+  Bell,
   Download,
   Lock,
   Package,
@@ -28,12 +29,13 @@ export default function AdminPage() {
     resetOverrides,
     orders,
     updateOrderStatus,
+    notifyRequests,
   } = useStore();
 
   const [authed, setAuthed] = useState(false);
   const [passInput, setPassInput] = useState('');
   const [passErr, setPassErr] = useState('');
-  const [tab, setTab] = useState<'stock' | 'orders' | 'analytics'>('stock');
+  const [tab, setTab] = useState<'stock' | 'orders' | 'notify' | 'analytics'>('stock');
   const [search, setSearch] = useState('');
   const [catFilter, setCatFilter] = useState('all');
   const [importMsg, setImportMsg] = useState('');
@@ -191,6 +193,16 @@ export default function AdminPage() {
           >
             <ShoppingCart className="w-4 h-4" />
             <span>Заказы ({orders.length})</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setTab('notify')}
+            className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-btn text-sm font-medium border ${
+              tab === 'notify' ? 'bg-ink text-milk border-ink' : 'bg-milk text-ink border-sand'
+            }`}
+          >
+            <Bell className="w-4 h-4" />
+            <span>Лист ожидания ({notifyRequests.length})</span>
           </button>
           <button
             type="button"
@@ -402,6 +414,35 @@ export default function AdminPage() {
                 </div>
               ))}
             </div>
+          )}
+        </div>
+      )}
+
+      {tab === 'notify' && (
+        <div className="space-y-3">
+          {notifyRequests.length === 0 ? (
+            <div className="rounded-card bg-milk border border-sand p-8 text-center text-sm text-muted">
+              Заявок на уведомление о поступлении пока нет. Когда у товара остаток равен 0,
+              покупатели могут оставить контакт через кнопку «Уведомить».
+            </div>
+          ) : (
+            notifyRequests.map((n) => (
+              <div
+                key={n.id}
+                className="rounded-card bg-milk border border-sand p-4 flex flex-wrap items-center justify-between gap-3"
+              >
+                <div>
+                  <p className="font-medium text-ink text-sm">
+                    {n.productName} {n.sizeLabel ? `(${n.sizeLabel})` : ''}
+                  </p>
+                  <p className="text-xs text-muted">
+                    {n.channel}: <strong className="text-ink">{n.contact}</strong> ·{' '}
+                    {new Date(n.createdAt).toLocaleString('ru-RU')}
+                  </p>
+                </div>
+                <span className="text-xs text-muted">{n.id}</span>
+              </div>
+            ))
           )}
         </div>
       )}

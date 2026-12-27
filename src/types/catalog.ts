@@ -64,3 +64,13 @@ export interface OrderRecord {
   needsConfirm: boolean;
   status: 'new' | 'awaiting_confirm' | 'confirmed' | 'paid' | 'shipped';
 }
+
+export interface NotifyRequest {
+  id: string;
+  productId: string;
+  productName: string;
+  sizeLabel?: string;
+  channel: 'telegram' | 'vk' | 'email';
+  contact: string;
+  createdAt: string;
+}

@@ -7,7 +7,6 @@ import { CATEGORIES, SITE_CONFIG } from '@/lib/site-config';
 import { assetPath } from '@/lib/paths';
 import { getCategoryCounts } from '@/lib/catalog';
 import { useStore } from '@/context/StoreContext';
-import { ProductCard } from '@/components/ProductCard';
 
 const CAT_PHRASES = [
   '100% настоящий костромской лён',
@@ -24,14 +23,6 @@ export default function HomePage() {
   const [blanketBubble, setBlanketBubble] = useState(false);
 
   const counts = useMemo(() => getCategoryCounts(products), [products]);
-
-  const featuredProducts = useMemo(() => {
-    const picked = products.filter((p) => p.featured);
-    return (picked.length >= 8 ? picked : products.filter((p) => p.fulfillment === 'instant')).slice(
-      0,
-      8
-    );
-  }, [products]);
 
   const heroCats = CATEGORIES.slice(0, 2);
   const restCats = CATEGORIES.slice(2);
@@ -181,28 +172,6 @@ export default function HomePage() {
                 <span className="text-xs text-muted shrink-0">{counts[cat.slug] || 0}</span>
               </div>
             </Link>
-          ))}
-        </div>
-      </section>
-
-      {/* 4. В НАЛИЧИИ СЕЙЧАС */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 border-t border-sand/80">
-        <div className="flex items-baseline justify-between gap-4 mb-8">
-          <h2 className="font-serif text-3xl sm:text-4xl font-medium text-ink">
-            В наличии сейчас
-          </h2>
-          <Link
-            href="/catalog?mode=instant"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-terracotta hover:underline"
-          >
-            <span>Быстрый заказ</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-4 gap-y-8 sm:gap-x-6 sm:gap-y-10">
-          {featuredProducts.map((product) => (
-            <ProductCard key={product.id} product={product} />
           ))}
         </div>
       </section>

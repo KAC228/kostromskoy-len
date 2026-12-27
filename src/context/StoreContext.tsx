@@ -1,7 +1,7 @@
 'use client';
 
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import type { CartItem, OrderRecord } from '@/types/catalog';
+import type { CartItem, NotifyRequest, OrderRecord } from '@/types/catalog';
 import { applyOverrides, BASE_CATALOG, type CatalogOverrides } from '@/lib/catalog';
 import { calculateShippingQuotes } from '@/lib/shipping';
 
@@ -35,6 +35,11 @@ interface StoreContextValue {
   orders: OrderRecord[];
   addOrder: (order: Omit<OrderRecord, 'id' | 'createdAt'>) => OrderRecord;
   updateOrderStatus: (orderId: string, status: OrderRecord['status']) => void;
+  notifyRequests: NotifyRequest[];
+  notifyTarget: { productId: string; productName: string; sizeLabel?: string } | null;
+  openNotifyModal: (target: { productId: string; productName: string; sizeLabel?: string }) => void;
+  closeNotifyModal: () => void;
+  addNotifyRequest: (req: Omit<NotifyRequest, 'id' | 'createdAt'>) => NotifyRequest;
   products: ReturnType<typeof applyOverrides>;
   minShippingQuote: number;
 }
@@ -45,6 +50,7 @@ const LS_CART = 'ddl_cart_v1';
 const LS_CITY = 'ddl_city_v1';
 const LS_OVERRIDES = 'ddl_catalog_overrides_v1';
 const LS_ORDERS = 'ddl_orders_v1';
+const LS_NOTIFY = 'ddl_notify_v1';
 
 export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [cart, setCart] = useState<CartItem[]>([]);
@@ -55,6 +61,12 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [cityModalOpen, setCityModalOpen] = useState(false);
   const [catalogOverrides, setCatalogOverrides] = useState<CatalogOverrides>({});
   const [orders, setOrders] = useState<OrderRecord[]>([]);
+  const [notifyRequests, setNotifyRequests] = useState<NotifyRequest[]>([]);
+  const [notifyTarget, setNotifyTarget] = useState<{
+    productId: string;
+    productName: string;
+    sizeLabel?: string;
+  } | null>(null);
   const [hydrated, setHydrated] = useState(false);
 
   // Загрузка из localStorage + автоопределение города по IP
@@ -68,6 +80,9 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
       const savedOrders = localStorage.getItem(LS_ORDERS);
       if (savedOrders) setOrders(JSON.parse(savedOrders));
+
+      const savedNotify = localStorage.getItem(LS_NOTIFY);
+      if (savedNotify) setNotifyRequests(JSON.parse(savedNotify));
 
       const savedCity = localStorage.getItem(LS_CITY);
       if (savedCity) {
@@ -116,6 +131,13 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       localStorage.setItem(LS_ORDERS, JSON.stringify(orders));
     } catch {}
   }, [orders, hydrated]);
+
+  useEffect(() => {
+    if (!hydrated) return;
+    try {
+      localStorage.setItem(LS_NOTIFY, JSON.stringify(notifyRequests));
+    } catch {}
+  }, [notifyRequests, hydrated]);
 
   const setCity = useCallback((nextCity: string) => {
     const clean = nextCity.trim() || 'Москва';
@@ -207,6 +229,28 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     setOrders((prev) => prev.map((o) => (o.id === orderId ? { ...o, status } : o)));
   }, []);
 
+  const openNotifyModal = useCallback(
+    (target: { productId: string; productName: string; sizeLabel?: string }) => {
+      setNotifyTarget(target);
+    },
+    []
+  );
+
+  const closeNotifyModal = useCallback(() => setNotifyTarget(null), []);
+
+  const addNotifyRequest = useCallback(
+    (reqInput: Omit<NotifyRequest, 'id' | 'createdAt'>): NotifyRequest => {
+      const record: NotifyRequest = {
+        ...reqInput,
+        id: 'NTF-' + Math.floor(10000 + Math.random() * 90000),
+        createdAt: new Date().toISOString(),
+      };
+      setNotifyRequests((prev) => [record, ...prev]);
+      return record;
+    },
+    []
+  );
+
   const products = useMemo(
     () => applyOverrides(BASE_CATALOG, catalogOverrides),
     [catalogOverrides]
@@ -264,6 +308,11 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         orders,
         addOrder,
         updateOrderStatus,
+        notifyRequests,
+        notifyTarget,
+        openNotifyModal,
+        closeNotifyModal,
+        addNotifyRequest,
         products,
         minShippingQuote,
       }}

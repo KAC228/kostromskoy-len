@@ -2,7 +2,7 @@
 
 import React, { Suspense, useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { Search, SlidersHorizontal, X } from 'lucide-react';
+import { Search, X } from 'lucide-react';
 import { CATEGORIES } from '@/lib/site-config';
 import { useStore } from '@/context/StoreContext';
 import { ProductCard } from '@/components/ProductCard';
@@ -12,28 +12,21 @@ function CatalogContent() {
   const searchParams = useSearchParams();
 
   const initialCat = searchParams.get('cat') || 'all';
-  const initialMode = searchParams.get('mode') || 'all';
 
   const [category, setCategory] = useState<string>(initialCat);
-  const [mode, setMode] = useState<string>(initialMode);
   const [query, setQuery] = useState('');
   const [sort, setSort] = useState<'popular' | 'price-asc' | 'price-desc'>('popular');
   const [visibleCount, setVisibleCount] = useState(24);
 
   useEffect(() => {
     const cat = searchParams.get('cat');
-    const m = searchParams.get('mode');
     if (cat) setCategory(cat);
-    if (m) setMode(m);
   }, [searchParams]);
 
   const filtered = useMemo(() => {
     let list = products;
     if (category !== 'all') {
       list = list.filter((p) => p.category === category);
-    }
-    if (mode === 'instant' || mode === 'confirm') {
-      list = list.filter((p) => p.fulfillment === mode);
     }
     const q = query.trim().toLowerCase();
     if (q) {
@@ -50,7 +43,7 @@ function CatalogContent() {
       list = [...list].sort((a, b) => b.price - a.price);
     }
     return list;
-  }, [products, category, mode, query, sort]);
+  }, [products, category, query, sort]);
 
   const shown = filtered.slice(0, visibleCount);
 
@@ -61,10 +54,6 @@ function CatalogContent() {
         <h1 className="font-serif text-4xl sm:text-5xl font-medium text-ink">
           Натуральный текстиль из Костромы
         </h1>
-        <p className="text-sm text-muted max-w-2xl">
-          Одеяла, подушки и ключевое постельное бельё доступны к мгновенному заказу. Изделия из
-          зала магазина оформляются с быстрым подтверждением наличия на полке.
-        </p>
       </div>
 
       {/* Чипсы категорий */}
@@ -102,9 +91,9 @@ function CatalogContent() {
         ))}
       </div>
 
-      {/* Поиск, формат покупки, сортировка */}
+      {/* Поиск и сортировка */}
       <div className="grid grid-cols-1 md:grid-cols-12 gap-3 mb-8">
-        <div className="md:col-span-5 relative">
+        <div className="md:col-span-8 relative">
           <Search className="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
@@ -128,23 +117,7 @@ function CatalogContent() {
           )}
         </div>
 
-        <div className="md:col-span-4 flex items-center gap-2">
-          <SlidersHorizontal className="w-4 h-4 text-muted shrink-0 hidden sm:block" />
-          <select
-            value={mode}
-            onChange={(e) => {
-              setMode(e.target.value);
-              setVisibleCount(24);
-            }}
-            className="w-full py-2.5 px-3 rounded-btn bg-milk border border-sand text-sm text-ink focus:outline-none focus:border-terracotta"
-          >
-            <option value="all">Все форматы наличия</option>
-            <option value="instant">В наличии (оплата сразу)</option>
-            <option value="confirm">Из зала магазина (с подтверждением)</option>
-          </select>
-        </div>
-
-        <div className="md:col-span-3">
+        <div className="md:col-span-4">
           <select
             value={sort}
             onChange={(e) => setSort(e.target.value as typeof sort)}
@@ -168,7 +141,6 @@ function CatalogContent() {
             type="button"
             onClick={() => {
               setCategory('all');
-              setMode('all');
               setQuery('');
             }}
             className="px-5 py-2.5 rounded-btn bg-terracotta text-milk text-sm font-medium"

@@ -3,12 +3,11 @@
 import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
 import {
+  Bell,
   ChevronRight,
   MessageCircle,
   Send,
   ShoppingBag,
-  Sparkles,
-  Store,
 } from 'lucide-react';
 import type { Product } from '@/types/catalog';
 import { assetPath } from '@/lib/paths';
@@ -19,7 +18,7 @@ import { DeliveryCalculator } from '@/components/DeliveryCalculator';
 import { ProductCard } from '@/components/ProductCard';
 
 export function ProductDetailClient({ baseProduct }: { baseProduct: Product }) {
-  const { products, addToCart } = useStore();
+  const { products, addToCart, openNotifyModal } = useStore();
 
   const product = useMemo(
     () => products.find((p) => p.id === baseProduct.id) || baseProduct,
@@ -35,7 +34,7 @@ export function ProductDetailClient({ baseProduct }: { baseProduct: Product }) {
     price: product.price,
   };
   const currentPrice = activeSize.price || product.price;
-  const isInstant = product.fulfillment === 'instant';
+  const isOutOfStock = product.stock === 0;
 
   const relatedProducts = useMemo(() => {
     const map = new Map(products.map((p) => [p.id, p]));
@@ -119,27 +118,11 @@ export function ProductDetailClient({ baseProduct }: { baseProduct: Product }) {
         {/* Информация и покупка */}
         <div className="lg:col-span-6 space-y-6">
           <div className="space-y-2">
-            <span
-              className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium ${
-                isInstant
-                  ? 'bg-sage/15 text-sage border border-sage/30'
-                  : 'bg-oat text-ink border border-sand'
-              }`}
-            >
-              {isInstant ? (
-                <>
-                  <Sparkles className="w-3.5 h-3.5" />
-                  <span>
-                    В наличии ({product.stock ?? 5} шт.) · быстрое оформление
-                  </span>
-                </>
-              ) : (
-                <>
-                  <Store className="w-3.5 h-3.5 text-terracotta" />
-                  <span>Из зала магазина в Костроме · подтверждение наличия</span>
-                </>
-              )}
-            </span>
+            {isOutOfStock && (
+              <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-oat text-muted border border-sand">
+                Товар закончился
+              </span>
+            )}
 
             <h1 className="font-serif text-3xl sm:text-4xl font-medium text-ink leading-tight">
               {product.name}
@@ -175,14 +158,31 @@ export function ProductDetailClient({ baseProduct }: { baseProduct: Product }) {
 
           {/* Кнопки действий */}
           <div className="space-y-3">
-            <button
-              type="button"
-              onClick={handleAdd}
-              className="w-full py-4 px-6 rounded-btn bg-terracotta hover:bg-terracotta-dark text-milk text-base font-medium flex items-center justify-center gap-2 transition-colors"
-            >
-              <ShoppingBag className="w-5 h-5" />
-              <span>{isInstant ? 'Добавить в корзину' : 'Заказать с проверкой наличия'}</span>
-            </button>
+            {isOutOfStock ? (
+              <button
+                type="button"
+                onClick={() =>
+                  openNotifyModal({
+                    productId: product.id,
+                    productName: product.name,
+                    sizeLabel: activeSize.label,
+                  })
+                }
+                className="w-full py-4 px-6 rounded-btn bg-oat hover:bg-sand/70 border border-sand text-ink text-base font-medium flex items-center justify-center gap-2 transition-colors"
+              >
+                <Bell className="w-5 h-5 text-terracotta" />
+                <span>Уведомить, когда появится в наличии</span>
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={handleAdd}
+                className="w-full py-4 px-6 rounded-btn bg-terracotta hover:bg-terracotta-dark text-milk text-base font-medium flex items-center justify-center gap-2 transition-colors"
+              >
+                <ShoppingBag className="w-5 h-5" />
+                <span>Добавить в корзину</span>
+              </button>
+            )}
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <a

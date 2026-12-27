@@ -7,6 +7,7 @@ import { Footer } from '@/components/Footer';
 import { CartDrawer } from '@/components/CartDrawer';
 import { CartToast } from '@/components/CartToast';
 import { CityModal } from '@/components/CityModal';
+import { NotifyStockModal } from '@/components/NotifyStockModal';
 import { SITE_CONFIG } from '@/lib/site-config';
 import { assetPath } from '@/lib/paths';
 
@@ -48,6 +49,7 @@ export default function RootLayout({
           <CartDrawer />
           <CartToast />
           <CityModal />
+          <NotifyStockModal />
         </StoreProvider>
       </body>
     </html>
