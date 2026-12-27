@@ -5,6 +5,7 @@ import { StoreProvider } from '@/context/StoreContext';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { CartDrawer } from '@/components/CartDrawer';
+import { CartToast } from '@/components/CartToast';
 import { CityModal } from '@/components/CityModal';
 import { SITE_CONFIG } from '@/lib/site-config';
 import { assetPath } from '@/lib/paths';
@@ -45,6 +46,7 @@ export default function RootLayout({
           <main className="flex-1">{children}</main>
           <Footer />
           <CartDrawer />
+          <CartToast />
           <CityModal />
         </StoreProvider>
       </body>

@@ -9,16 +9,16 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        linen: '#F8F4ED',
-        milk: '#FCFBF8',
-        oat: '#EFE8DC',
-        sand: '#E2D8C8',
-        ink: '#27221E',
-        muted: '#6B6056',
+        linen: '#FFFFFF',
+        milk: '#FFFFFF',
+        oat: '#F6F5F2',
+        sand: '#E8E5DF',
+        ink: '#1F1D1B',
+        muted: '#6E6A65',
         terracotta: '#B8653A',
         'terracotta-dark': '#9E532D',
-        sage: '#647A67',
-        flax: '#6A849A',
+        sage: '#5E7561',
+        flax: '#648096',
       },
       fontFamily: {
         serif: ['var(--font-lora)', 'Georgia', 'serif'],

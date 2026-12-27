@@ -21,6 +21,8 @@ interface StoreContextValue {
   hasInstantItems: boolean;
   cartOpen: boolean;
   setCartOpen: (open: boolean) => void;
+  lastAddedItem: { name: string; ts: number } | null;
+  dismissToast: () => void;
   cityModalOpen: boolean;
   setCityModalOpen: (open: boolean) => void;
   catalogOverrides: CatalogOverrides;
@@ -49,6 +51,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [city, setCityState] = useState<string>('Москва');
   const [cityDetected, setCityDetected] = useState<boolean>(false);
   const [cartOpen, setCartOpen] = useState(false);
+  const [lastAddedItem, setLastAddedItem] = useState<{ name: string; ts: number } | null>(null);
   const [cityModalOpen, setCityModalOpen] = useState(false);
   const [catalogOverrides, setCatalogOverrides] = useState<CatalogOverrides>({});
   const [orders, setOrders] = useState<OrderRecord[]>([]);
@@ -135,8 +138,16 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       }
       return [...prev, item];
     });
-    setCartOpen(true);
+    setLastAddedItem({ name: item.name, ts: Date.now() });
   }, []);
+
+  const dismissToast = useCallback(() => setLastAddedItem(null), []);
+
+  useEffect(() => {
+    if (!lastAddedItem) return;
+    const t = setTimeout(() => setLastAddedItem(null), 3500);
+    return () => clearTimeout(t);
+  }, [lastAddedItem]);
 
   const updateQty = useCallback((productId: string, sizeLabel: string, delta: number) => {
     setCart((prev) =>
@@ -242,6 +253,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         hasInstantItems,
         cartOpen,
         setCartOpen,
+        lastAddedItem,
+        dismissToast,
         cityModalOpen,
         setCityModalOpen,
         catalogOverrides,

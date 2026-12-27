@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { MapPin, Menu, Search, X } from 'lucide-react';
 import { SITE_CONFIG } from '@/lib/site-config';
@@ -17,38 +17,44 @@ const NAV_LINKS = [
 ];
 
 export function Header() {
-  const { city, cartCount, setCartOpen, setCityModalOpen } = useStore();
+  const { city, cartCount, setCartOpen, setCityModalOpen, lastAddedItem } = useStore();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 36);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   return (
     <>
       {/* Верхняя строка со статусом магазина и городом */}
-      <div className="bg-ink text-milk/90 text-xs py-2 px-4">
+      <div className="bg-oat border-b border-sand/80 text-muted text-xs py-2 px-4">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => setCityModalOpen(true)}
-              className="inline-flex items-center gap-1.5 text-milk hover:text-sand transition-colors underline decoration-milk/40 underline-offset-4"
+              className="inline-flex items-center gap-1.5 text-ink hover:text-terracotta transition-colors underline decoration-sand underline-offset-4"
             >
               <MapPin className="w-3.5 h-3.5 text-terracotta" />
               <span>Ваш город: {city}</span>
             </button>
-            <span className="hidden sm:inline text-milk/40">·</span>
-            <span className="hidden sm:inline text-milk/75">
-              Доставка по всей России
-            </span>
+            <span className="hidden sm:inline text-sand">·</span>
+            <span className="hidden sm:inline">Доставка по всей России</span>
           </div>
-          <div className="hidden md:flex items-center gap-3 text-milk/80">
+          <div className="hidden md:flex items-center gap-3">
             <span>{SITE_CONFIG.address}</span>
-            <span className="text-milk/40">·</span>
+            <span className="text-sand">·</span>
             <span>{SITE_CONFIG.hours}</span>
           </div>
         </div>
       </div>
 
       {/* Основная шапка */}
-      <header className="sticky top-0 z-40 bg-milk/95 backdrop-blur-md border-b border-sand">
+      <header className="sticky top-0 z-40 bg-milk/95 backdrop-blur-md border-b border-sand/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
           <div className="flex items-center gap-2">
             <button
@@ -61,7 +67,7 @@ export function Header() {
             </button>
 
             <Link href="/" className="flex items-center shrink-0 py-1">
-              <BrandLogo size="header" />
+              <BrandLogo size="header" compact={scrolled} />
             </Link>
           </div>
 
@@ -89,13 +95,18 @@ export function Header() {
             <button
               type="button"
               onClick={() => setCartOpen(true)}
-              className="group relative flex items-center gap-2 py-2 px-3 sm:px-4 rounded-btn bg-linen hover:bg-oat border border-sand text-ink transition-colors"
+              className={`group relative flex items-center gap-2 py-2 px-3 sm:px-4 rounded-btn border transition-colors ${
+                cartCount > 0
+                  ? 'bg-terracotta/10 border-terracotta/40 text-ink hover:bg-terracotta/15'
+                  : 'bg-oat/70 hover:bg-oat border-sand text-ink'
+              }`}
             >
-              {/* Котик, выглядывающий из корзинки */}
+              {/* Котик, выглядывающий из корзинки — радостно подпрыгивает при добавлении товара */}
               <svg
+                key={lastAddedItem?.ts || 0}
                 viewBox="0 0 28 28"
                 aria-hidden="true"
-                className="w-6 h-6 shrink-0 overflow-visible"
+                className={`w-6 h-6 shrink-0 overflow-visible ${lastAddedItem ? 'animate-cat-hop' : ''}`}
               >
                 {/* Ручка корзинки */}
                 <path

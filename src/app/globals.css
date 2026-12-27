@@ -5,14 +5,14 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #f8f4ed;
-    color: #27221e;
+    background-color: #ffffff;
+    color: #1f1d1b;
   }
 
   body {
     font-family: var(--font-manrope), system-ui, -apple-system, sans-serif;
-    background-color: #f8f4ed;
-    color: #27221e;
+    background-color: #ffffff;
+    color: #1f1d1b;
     overflow-x: hidden;
   }
 
@@ -21,11 +21,65 @@
   }
 }
 
-/* Тонкая кастомная полоса прокрутки для горизонтальных чипсов */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+@keyframes cat-hop {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  35% {
+    transform: translateY(-6px) scale(1.06);
+  }
+  65% {
+    transform: translateY(-2px) scale(1.02);
+  }
+}
+
+@keyframes cat-wiggle {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-2.5deg);
+  }
+  75% {
+    transform: rotate(2.5deg);
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-cat-hop {
+  animation: cat-hop 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-cat-wiggle {
+  animation: cat-wiggle 0.65s ease-in-out infinite;
+}
+
+.animate-toast-in {
+  animation: toast-in 0.25s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-cat-hop,
+  .animate-cat-wiggle,
+  .animate-toast-in {
+    animation: none;
+  }
 }
