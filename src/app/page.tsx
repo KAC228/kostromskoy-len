@@ -175,23 +175,29 @@ export default function HomePage() {
                 Почему «Дом да Лён»
               </h2>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 py-4 border-y border-sand">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-5 py-5 border-y border-sand">
                 <div>
-                  <p className="font-medium text-sm text-ink">Свои коллекции</p>
+                  <p className="font-medium text-sm text-ink">Настоящий лён, а не имитация</p>
                   <p className="text-xs text-muted mt-1 leading-relaxed">
-                    Одеяла, подушки и бельё отшиваются специально для нас.
+                    Ткань дышит и отводит влагу: под такими одеялами не жарко летом и тепло зимой, а после стирок лён становится мягче.
                   </p>
                 </div>
                 <div>
-                  <p className="font-medium text-sm text-ink">Ручной отбор</p>
+                  <p className="font-medium text-sm text-ink">Пошив в Костроме без посредников</p>
                   <p className="text-xs text-muted mt-1 leading-relaxed">
-                    Проверяем плотность ткани и швы для зала магазина.
+                    Сами контролируем плотность полотна и ровность швов на каждом этапе, поэтому держим честную цену напрямую от производителя.
                   </p>
                 </div>
                 <div>
-                  <p className="font-medium text-sm text-ink">Магазин в центре</p>
+                  <p className="font-medium text-sm text-ink">Сразу готово к подарку</p>
                   <p className="text-xs text-muted mt-1 leading-relaxed">
-                    Открыты каждый день в центре Костромы.
+                    Перед отправкой осматриваем изделие и аккуратно складываем в фирменную упаковку — можно дарить без лишних хлопот.
+                  </p>
+                </div>
+                <div>
+                  <p className="font-medium text-sm text-ink">Помощь с выбором вживую</p>
+                  <p className="text-xs text-muted mt-1 leading-relaxed">
+                    Подскажем размер, покажем оттенки ткани при дневном свете и поможем собрать комплект под вашу спальню или стол.
                   </p>
                 </div>
               </div>
