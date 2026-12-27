@@ -12,6 +12,7 @@
     "photos": "node scripts/optimize-photos.mjs",
     "vk:list": "node scripts/vk-market.mjs list",
     "vk:export": "node scripts/vk-market.mjs export",
+    "vk:sync-full": "node scripts/sync-vk-full.mjs",
     "vk:apply": "node scripts/vk-market.mjs apply",
     "vk:apply:dry": "node scripts/vk-market.mjs apply --dry-run",
     "vk:oauth": "node scripts/vk-oauth.mjs",

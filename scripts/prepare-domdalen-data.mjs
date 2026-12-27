@@ -160,9 +160,14 @@ async function main() {
   const catalog = [];
   let imgCount = 0;
   let missingCount = 0;
+  let downloadedCount = 0;
+  const usedImgFiles = new Set();
 
   for (let i = 0; i < items.length; i++) {
     const item = items[i];
+    if (item.availability === 1) {
+      continue;
+    }
     const id = String(item.id);
     let meta = CATEGORY_MAP[item.category] || {
       slug: 'home',
@@ -194,6 +199,10 @@ async function main() {
           if (res.ok) {
             const buf = Buffer.from(await res.arrayBuffer());
             await sharp(buf).rotate().webp({ quality: 86 }).toFile(srcWebp);
+            downloadedCount++;
+            if (downloadedCount % 20 === 0) {
+              console.log(`Скачано новых фото из VK: ${downloadedCount}...`);
+            }
           }
         } catch (err) {
           console.warn(`Не удалось скачать фото ${id}${suf}: ${err.message}`);
@@ -205,6 +214,7 @@ async function main() {
           await optimizeImage(srcWebp, destWebp);
         }
         images.push(`/catalog-img/${outName}`);
+        usedImgFiles.add(outName);
         imgCount++;
       }
     }
@@ -223,6 +233,13 @@ async function main() {
       meta.fulfillment === 'instant' &&
       (/подснежник|фиона|италия|опера|классика|кружево|аврора|подушка льняная 50/i.test(item.name) || i < 15);
 
+    const stock =
+      item.availability === 2
+        ? 0
+        : meta.fulfillment === 'instant'
+          ? 6 + (Number(id.slice(-2)) % 9)
+          : null;
+
     catalog.push({
       id,
       name: (item.name || '').trim(),
@@ -231,7 +248,7 @@ async function main() {
       categoryLabel: meta.label,
       vkCategory: item.category || meta.label,
       fulfillment: meta.fulfillment,
-      stock: meta.fulfillment === 'instant' ? 6 + (Number(id.slice(-2)) % 9) : null,
+      stock,
       weightKg: meta.weightKg,
       composition: extractComposition(cleanDesc, meta.slug),
       sizes: extractSizes(item.name, cleanDesc, price, meta.slug),
@@ -274,9 +291,17 @@ async function main() {
     p.relatedIds = result;
   }
 
+  let removedImgs = 0;
+  for (const file of fs.readdirSync(OUT_IMG_DIR)) {
+    if (!usedImgFiles.has(file)) {
+      fs.unlinkSync(path.join(OUT_IMG_DIR, file));
+      removedImgs++;
+    }
+  }
+
   fs.writeFileSync(OUT_JSON_PATH, JSON.stringify(catalog, null, 2), 'utf8');
   console.log(`Готово: ${catalog.length} товаров в src/data/catalog.json`);
-  console.log(`Изображений в public/catalog-img: ${imgCount}, fallback без фото: ${missingCount}`);
+  console.log(`Изображений в public/catalog-img: ${imgCount} (скачано новых: ${downloadedCount}, удалено устаревших: ${removedImgs}), fallback без фото: ${missingCount}`);
 }
 
 main().catch((err) => {
