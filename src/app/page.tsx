@@ -270,19 +270,26 @@ export default function HomePage() {
               мягкость льна и безошибочно выбирают натуральные ткани.
             </p>
 
-            <div className="flex flex-wrap gap-3">
-              <Link
-                href="/about"
-                className="px-5 py-2.5 rounded-btn bg-ink text-milk text-sm font-medium hover:bg-ink/90 transition-colors"
-              >
-                О бренде
-              </Link>
-              <Link
-                href="/care"
-                className="px-5 py-2.5 rounded-btn bg-linen border border-sand text-ink text-sm font-medium hover:bg-oat transition-colors"
-              >
-                Уход за льном
-              </Link>
+            <div className="flex flex-wrap items-center gap-4 pt-1">
+              <img
+                src={assetPath('/cat-linen.webp')}
+                alt="Рыжий кот Дом да Лён спит на стопке льняного белья"
+                className="w-24 sm:w-28 h-auto shrink-0"
+              />
+              <div className="flex flex-wrap gap-3">
+                <Link
+                  href="/about"
+                  className="px-5 py-2.5 rounded-btn bg-ink text-milk text-sm font-medium hover:bg-ink/90 transition-colors"
+                >
+                  О бренде
+                </Link>
+                <Link
+                  href="/care"
+                  className="px-5 py-2.5 rounded-btn bg-linen border border-sand text-ink text-sm font-medium hover:bg-oat transition-colors"
+                >
+                  Уход за льном
+                </Link>
+              </div>
             </div>
           </div>
         </div>

@@ -56,9 +56,9 @@ export default function AboutPage() {
 
       <div className="rounded-card bg-oat/60 border border-sand p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-6">
         <img
-          src={assetPath('/logo.png')}
-          alt="Рыжий кот Дом да Лён"
-          className="w-24 h-24 rounded-2xl bg-milk p-2 border border-sand object-contain shrink-0"
+          src={assetPath('/cat-linen.webp')}
+          alt="Рыжий кот Дом да Лён на стопке льняного белья"
+          className="w-32 sm:w-36 h-auto object-contain shrink-0"
         />
         <div className="space-y-2">
           <h2 className="font-serif text-2xl sm:text-3xl font-medium text-ink">
