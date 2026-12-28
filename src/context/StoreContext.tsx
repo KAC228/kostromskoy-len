@@ -1,8 +1,13 @@
 'use client';
 
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import type { CartItem, NotifyRequest, OrderRecord } from '@/types/catalog';
-import { applyOverrides, BASE_CATALOG, type CatalogOverrides } from '@/lib/catalog';
+import type { CartItem, NotifyRequest, OrderRecord, Product } from '@/types/catalog';
+import {
+  applyOverrides,
+  BASE_CATALOG,
+  type CatalogOverridePatch,
+  type CatalogOverrides,
+} from '@/lib/catalog';
 import { calculateShippingQuotes } from '@/lib/shipping';
 
 interface StoreContextValue {
@@ -26,11 +31,17 @@ interface StoreContextValue {
   cityModalOpen: boolean;
   setCityModalOpen: (open: boolean) => void;
   catalogOverrides: CatalogOverrides;
-  updateCatalogOverride: (
-    id: string,
-    patch: { price?: number; stock?: number | null; fulfillment?: 'instant' | 'confirm' }
-  ) => void;
+  customProducts: Product[];
+  updateCatalogOverride: (id: string, patch: CatalogOverridePatch) => void;
+  clearProductOverride: (id: string) => void;
   bulkUpdateOverrides: (overrides: CatalogOverrides) => void;
+  addCustomProduct: (product: Product) => void;
+  updateCustomProduct: (product: Product) => void;
+  deleteCustomProduct: (id: string) => void;
+  importCustomCatalog: (payload: {
+    customProducts?: Product[];
+    overrides?: CatalogOverrides;
+  }) => void;
   resetOverrides: () => void;
   orders: OrderRecord[];
   addOrder: (order: Omit<OrderRecord, 'id' | 'createdAt'>) => OrderRecord;
@@ -40,7 +51,8 @@ interface StoreContextValue {
   openNotifyModal: (target: { productId: string; productName: string; sizeLabel?: string }) => void;
   closeNotifyModal: () => void;
   addNotifyRequest: (req: Omit<NotifyRequest, 'id' | 'createdAt'>) => NotifyRequest;
-  products: ReturnType<typeof applyOverrides>;
+  products: Product[];
+  allProducts: Product[];
   minShippingQuote: number;
 }
 
@@ -49,6 +61,7 @@ const StoreContext = createContext<StoreContextValue | null>(null);
 const LS_CART = 'ddl_cart_v1';
 const LS_CITY = 'ddl_city_v1';
 const LS_OVERRIDES = 'ddl_catalog_overrides_v1';
+const LS_CUSTOM_PRODUCTS = 'ddl_custom_products_v1';
 const LS_ORDERS = 'ddl_orders_v1';
 const LS_NOTIFY = 'ddl_notify_v1';
 
@@ -60,6 +73,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [lastAddedItem, setLastAddedItem] = useState<{ name: string; ts: number } | null>(null);
   const [cityModalOpen, setCityModalOpen] = useState(false);
   const [catalogOverrides, setCatalogOverrides] = useState<CatalogOverrides>({});
+  const [customProducts, setCustomProducts] = useState<Product[]>([]);
   const [orders, setOrders] = useState<OrderRecord[]>([]);
   const [notifyRequests, setNotifyRequests] = useState<NotifyRequest[]>([]);
   const [notifyTarget, setNotifyTarget] = useState<{
@@ -77,6 +91,9 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
       const savedOverrides = localStorage.getItem(LS_OVERRIDES);
       if (savedOverrides) setCatalogOverrides(JSON.parse(savedOverrides));
+
+      const savedCustom = localStorage.getItem(LS_CUSTOM_PRODUCTS);
+      if (savedCustom) setCustomProducts(JSON.parse(savedCustom));
 
       const savedOrders = localStorage.getItem(LS_ORDERS);
       if (savedOrders) setOrders(JSON.parse(savedOrders));
@@ -124,6 +141,13 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       localStorage.setItem(LS_OVERRIDES, JSON.stringify(catalogOverrides));
     } catch {}
   }, [catalogOverrides, hydrated]);
+
+  useEffect(() => {
+    if (!hydrated) return;
+    try {
+      localStorage.setItem(LS_CUSTOM_PRODUCTS, JSON.stringify(customProducts));
+    } catch {}
+  }, [customProducts, hydrated]);
 
   useEffect(() => {
     if (!hydrated) return;
@@ -191,27 +215,75 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
   const clearCart = useCallback(() => setCart([]), []);
 
-  const updateCatalogOverride = useCallback(
-    (
-      id: string,
-      patch: { price?: number; stock?: number | null; fulfillment?: 'instant' | 'confirm' }
-    ) => {
-      setCatalogOverrides((prev) => ({
-        ...prev,
-        [id]: { ...(prev[id] || {}), ...patch },
-      }));
-    },
-    []
-  );
+  const updateCatalogOverride = useCallback((id: string, patch: CatalogOverridePatch) => {
+    setCatalogOverrides((prev) => ({
+      ...prev,
+      [id]: { ...(prev[id] || {}), ...patch },
+    }));
+  }, []);
+
+  const clearProductOverride = useCallback((id: string) => {
+    setCatalogOverrides((prev) => {
+      const next = { ...prev };
+      delete next[id];
+      return next;
+    });
+  }, []);
 
   const bulkUpdateOverrides = useCallback((overrides: CatalogOverrides) => {
-    setCatalogOverrides((prev) => ({ ...prev, ...overrides }));
+    setCatalogOverrides((prev) => {
+      const next = { ...prev };
+      for (const [id, patch] of Object.entries(overrides)) {
+        next[id] = { ...(next[id] || {}), ...patch };
+      }
+      return next;
+    });
   }, []);
+
+  const addCustomProduct = useCallback((product: Product) => {
+    setCustomProducts((prev) => [{ ...product, isCustom: true }, ...prev]);
+  }, []);
+
+  const updateCustomProduct = useCallback((product: Product) => {
+    setCustomProducts((prev) =>
+      prev.map((p) => (p.id === product.id ? { ...product, isCustom: true } : p))
+    );
+  }, []);
+
+  const deleteCustomProduct = useCallback((id: string) => {
+    setCustomProducts((prev) => prev.filter((p) => p.id !== id));
+    setCatalogOverrides((prev) => {
+      if (!prev[id]) return prev;
+      const next = { ...prev };
+      delete next[id];
+      return next;
+    });
+  }, []);
+
+  const importCustomCatalog = useCallback(
+    (payload: { customProducts?: Product[]; overrides?: CatalogOverrides }) => {
+      if (Array.isArray(payload.customProducts)) {
+        setCustomProducts((prev) => {
+          const map = new Map(prev.map((p) => [p.id, p]));
+          for (const cp of payload.customProducts || []) {
+            if (cp?.id) map.set(cp.id, { ...cp, isCustom: true });
+          }
+          return [...map.values()];
+        });
+      }
+      if (payload.overrides && typeof payload.overrides === 'object') {
+        bulkUpdateOverrides(payload.overrides);
+      }
+    },
+    [bulkUpdateOverrides]
+  );
 
   const resetOverrides = useCallback(() => {
     setCatalogOverrides({});
+    setCustomProducts([]);
     try {
       localStorage.removeItem(LS_OVERRIDES);
+      localStorage.removeItem(LS_CUSTOM_PRODUCTS);
     } catch {}
   }, []);
 
@@ -251,9 +323,14 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     []
   );
 
+  const allProducts = useMemo(
+    () => applyOverrides(BASE_CATALOG, catalogOverrides, customProducts, true),
+    [catalogOverrides, customProducts]
+  );
+
   const products = useMemo(
-    () => applyOverrides(BASE_CATALOG, catalogOverrides),
-    [catalogOverrides]
+    () => allProducts.filter((p) => !p.hidden),
+    [allProducts]
   );
 
   const cartCount = useMemo(() => cart.reduce((s, x) => s + x.quantity, 0), [cart]);
@@ -302,8 +379,14 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         cityModalOpen,
         setCityModalOpen,
         catalogOverrides,
+        customProducts,
         updateCatalogOverride,
+        clearProductOverride,
         bulkUpdateOverrides,
+        addCustomProduct,
+        updateCustomProduct,
+        deleteCustomProduct,
+        importCustomCatalog,
         resetOverrides,
         orders,
         addOrder,
@@ -314,6 +397,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         closeNotifyModal,
         addNotifyRequest,
         products,
+        allProducts,
         minShippingQuote,
       }}
     >

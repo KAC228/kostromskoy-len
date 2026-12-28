@@ -27,12 +27,15 @@ export interface Product {
   weightKg: number;
   composition: string;
   sizes: ProductSize[];
+  colors?: string[];
   description: string;
   images: string[];
   video: string | null;
   vkUrl: string;
   featured: boolean;
   relatedIds: string[];
+  hidden?: boolean;
+  isCustom?: boolean;
 }
 
 export interface CartItem {

@@ -27,12 +27,20 @@ export function ProductDetailClient({ baseProduct }: { baseProduct: Product }) {
 
   const [activeImage, setActiveImage] = useState(0);
   const [selectedSizeIdx, setSelectedSizeIdx] = useState(0);
+  const [selectedColorIdx, setSelectedColorIdx] = useState(0);
   const [openAccordion, setOpenAccordion] = useState<'comp' | 'care' | 'delivery'>('comp');
 
   const activeSize = product.sizes[selectedSizeIdx] || product.sizes[0] || {
     label: 'Стандарт',
     price: product.price,
   };
+  const colors = product.colors || [];
+  const activeColor = colors[selectedColorIdx] || colors[0] || '';
+  const variantLabel = activeColor
+    ? activeSize.label === 'Стандарт'
+      ? activeColor
+      : `${activeSize.label} · ${activeColor}`
+    : activeSize.label;
   const currentPrice = activeSize.price || product.price;
   const isOutOfStock = product.stock === 0;
 
@@ -46,7 +54,7 @@ export function ProductDetailClient({ baseProduct }: { baseProduct: Product }) {
       productId: product.id,
       name: product.name,
       price: currentPrice,
-      sizeLabel: activeSize.label,
+      sizeLabel: variantLabel,
       quantity: 1,
       image: product.images[0],
       weightKg: product.weightKg,
@@ -156,6 +164,29 @@ export function ProductDetailClient({ baseProduct }: { baseProduct: Product }) {
             </div>
           )}
 
+          {/* Выбор расцветки */}
+          {colors.length > 0 && (
+            <div className="space-y-2">
+              <p className="text-xs uppercase tracking-wider text-muted">Расцветка</p>
+              <div className="flex flex-wrap gap-2">
+                {colors.map((color, idx) => (
+                  <button
+                    key={color}
+                    type="button"
+                    onClick={() => setSelectedColorIdx(idx)}
+                    className={`px-4 py-2 rounded-btn border text-sm transition-colors ${
+                      selectedColorIdx === idx
+                        ? 'bg-ink text-milk border-ink font-medium'
+                        : 'bg-milk text-ink border-sand hover:bg-oat'
+                    }`}
+                  >
+                    {color}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
           {/* Кнопки действий */}
           <div className="space-y-3">
             {isOutOfStock ? (
@@ -165,7 +196,7 @@ export function ProductDetailClient({ baseProduct }: { baseProduct: Product }) {
                   openNotifyModal({
                     productId: product.id,
                     productName: product.name,
-                    sizeLabel: activeSize.label,
+                    sizeLabel: variantLabel,
                   })
                 }
                 className="w-full py-4 px-6 rounded-btn bg-oat hover:bg-sand/70 border border-sand text-ink text-base font-medium flex items-center justify-center gap-2 transition-colors"

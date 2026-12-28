@@ -5,13 +5,25 @@ import Link from 'next/link';
 import { Bell, ShoppingBag } from 'lucide-react';
 import type { Product } from '@/types/catalog';
 import { assetPath } from '@/lib/paths';
+import { BASE_CATALOG } from '@/lib/catalog';
 import { formatPrice } from '@/lib/shipping';
 import { useStore } from '@/context/StoreContext';
+
+const STATIC_IDS = new Set(BASE_CATALOG.map((p) => p.id));
 
 export function ProductCard({ product }: { product: Product }) {
   const { addToCart, openNotifyModal } = useStore();
   const isOutOfStock = product.stock === 0;
   const defaultSize = product.sizes[0] || { label: 'Стандарт', price: product.price };
+  const defaultColor = product.colors?.[0];
+  const variantLabel = defaultColor
+    ? defaultSize.label === 'Стандарт'
+      ? defaultColor
+      : `${defaultSize.label} · ${defaultColor}`
+    : defaultSize.label;
+  const productHref = STATIC_IDS.has(product.id)
+    ? `/product/${product.id}`
+    : `/product/custom?id=${encodeURIComponent(product.id)}`;
 
   const handleQuickAdd = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -20,7 +32,7 @@ export function ProductCard({ product }: { product: Product }) {
       openNotifyModal({
         productId: product.id,
         productName: product.name,
-        sizeLabel: defaultSize.label,
+        sizeLabel: variantLabel,
       });
       return;
     }
@@ -28,7 +40,7 @@ export function ProductCard({ product }: { product: Product }) {
       productId: product.id,
       name: product.name,
       price: defaultSize.price || product.price,
-      sizeLabel: defaultSize.label,
+      sizeLabel: variantLabel,
       quantity: 1,
       image: product.images[0],
       weightKg: product.weightKg,
@@ -37,7 +49,7 @@ export function ProductCard({ product }: { product: Product }) {
   };
 
   return (
-    <Link href={`/product/${product.id}`} className="group flex flex-col">
+    <Link href={productHref} className="group flex flex-col">
       <div className="relative aspect-[4/5] rounded-2xl bg-oat overflow-hidden">
         <img
           src={assetPath(product.images[0])}
@@ -67,9 +79,16 @@ export function ProductCard({ product }: { product: Product }) {
             <span className="text-sm sm:text-base font-semibold text-ink whitespace-nowrap">
               {formatPrice(defaultSize.price || product.price)}
             </span>
-            {product.sizes.length > 1 && (
+            {(product.sizes.length > 1 || (product.colors && product.colors.length > 0)) && (
               <span className="block text-[10px] sm:text-[11px] text-muted">
-                {product.sizes.length} разм.
+                {[
+                  product.sizes.length > 1 ? `${product.sizes.length} разм.` : '',
+                  product.colors && product.colors.length > 0
+                    ? `${product.colors.length} расцв.`
+                    : '',
+                ]
+                  .filter(Boolean)
+                  .join(' · ')}
               </span>
             )}
           </div>

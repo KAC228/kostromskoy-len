@@ -11,6 +11,7 @@ const STORE_DIR = path.join(ROOT, 'Магазин');
 const OUT_IMG_DIR = path.join(ROOT, 'public', 'catalog-img');
 const OUT_VID_DIR = path.join(ROOT, 'public', 'videos');
 const OUT_JSON_PATH = path.join(ROOT, 'src', 'data', 'catalog.json');
+const CUSTOM_CATALOG_PATH = path.join(ROOT, 'src', 'data', 'custom-catalog.json');
 
 const CATEGORY_MAP = {
   'Одеяла': { slug: 'blankets', label: 'Одеяла', fulfillment: 'instant', weightKg: 2.4 },
@@ -265,10 +266,84 @@ async function main() {
     });
   }
 
+  // Подмешиваем ручные правки и отдельные товары сайта из src/data/custom-catalog.json
+  let customCount = 0;
+  let overrideCount = 0;
+  if (fs.existsSync(CUSTOM_CATALOG_PATH)) {
+    try {
+      const customData = JSON.parse(fs.readFileSync(CUSTOM_CATALOG_PATH, 'utf8'));
+      const overrides = customData.overrides || {};
+      const catLabels = {
+        blankets: 'Одеяла',
+        pillows: 'Подушки',
+        bedding: 'Постельное бельё',
+        plaids: 'Пледы и покрывала',
+        table: 'Скатерти и салфетки',
+        towels: 'Полотенца и халаты',
+        kitchen: 'Кухонный текстиль',
+        home: 'Для дома и подарков',
+      };
+
+      for (let idx = 0; idx < catalog.length; idx++) {
+        const p = catalog[idx];
+        const ov = overrides[p.id];
+        if (!ov) continue;
+        overrideCount++;
+        const nextCategory = ov.category || p.category;
+        catalog[idx] = {
+          ...p,
+          ...ov,
+          category: nextCategory,
+          categoryLabel: ov.category ? (catLabels[nextCategory] || p.categoryLabel) : p.categoryLabel,
+          sizes: Array.isArray(ov.sizes) && ov.sizes.length > 0 ? ov.sizes : p.sizes,
+          images: Array.isArray(ov.images) && ov.images.length > 0 ? ov.images : p.images,
+        };
+      }
+
+      const existingIds = new Set(catalog.map((p) => p.id));
+      for (const cp of customData.customProducts || []) {
+        if (!cp || !cp.id || existingIds.has(String(cp.id))) continue;
+        const catSlug = cp.category || 'home';
+        catalog.unshift({
+          id: String(cp.id),
+          name: String(cp.name || 'Новый товар').trim(),
+          price: Number(cp.price) || 0,
+          category: catSlug,
+          categoryLabel: catLabels[catSlug] || 'Для дома и подарков',
+          vkCategory: catLabels[catSlug] || 'Для дома и подарков',
+          fulfillment: cp.fulfillment || 'instant',
+          stock: cp.stock === undefined ? 5 : cp.stock,
+          weightKg: Number(cp.weightKg) || 1.2,
+          composition: cp.composition || '100% натуральный костромской лён',
+          sizes:
+            Array.isArray(cp.sizes) && cp.sizes.length > 0
+              ? cp.sizes
+              : [{ label: 'Стандарт', price: Number(cp.price) || 0 }],
+          colors: Array.isArray(cp.colors) ? cp.colors : [],
+          description: cp.description || '',
+          images:
+            Array.isArray(cp.images) && cp.images.length > 0
+              ? cp.images
+              : [CATEGORY_FALLBACK[catSlug] || '/store/cat-bedding.webp'],
+          video: cp.video || null,
+          vkUrl: cp.vkUrl || '',
+          featured: Boolean(cp.featured),
+          relatedIds: Array.isArray(cp.relatedIds) ? cp.relatedIds : [],
+          hidden: Boolean(cp.hidden),
+          isCustom: true,
+        });
+        customCount++;
+      }
+    } catch (err) {
+      console.warn(`Не удалось прочитать custom-catalog.json: ${err.message}`);
+    }
+  }
+
   // Заполняем relatedIds (4 штуки на каждый товар)
   const idSet = new Set(catalog.map((p) => p.id));
   const byCategory = new Map();
   for (const p of catalog) {
+    if (p.hidden) continue;
     if (!byCategory.has(p.category)) byCategory.set(p.category, []);
     byCategory.get(p.category).push(p.id);
   }
@@ -304,7 +379,7 @@ async function main() {
   }
 
   fs.writeFileSync(OUT_JSON_PATH, JSON.stringify(catalog, null, 2), 'utf8');
-  console.log(`Готово: ${catalog.length} товаров в src/data/catalog.json`);
+  console.log(`Готово: ${catalog.length} товаров в src/data/catalog.json (своих: ${customCount}, с ручными правками: ${overrideCount})`);
   console.log(`Изображений в public/catalog-img: ${imgCount} (скачано новых: ${downloadedCount}, удалено устаревших: ${removedImgs}), fallback без фото: ${missingCount}`);
 }
 
